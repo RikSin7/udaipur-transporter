@@ -382,24 +382,6 @@ const passengerCounters = [
 
 <script>
   function initModalLogic() {
-    // Set Page URL
-    document.querySelectorAll(".page-title-hidden").forEach((el) => {
-      let pageName = window.location.href;
-      if (window.location.pathname === "/") {
-        pageName = "Home Page";
-      }
-      (el as HTMLInputElement).value = pageName;
-    });
-
-    // Set today's date if empty
-    const today = new Date().toISOString().split("T")[0];
-    const travelDate = document.getElementById(
-      "modal-travelDate",
-    ) as HTMLInputElement;
-    if (travelDate && !travelDate.value) {
-      travelDate.value = today;
-    }
-
     const modal = document.getElementById("enquiry-modal") as HTMLDialogElement;
     if (!modal || modal.dataset.init === "true") return; // Exit if modal isn't on this page or already initialized
     modal.dataset.init = "true";

@@ -44,14 +44,59 @@ function initGlobalUI() {
       .forEach((item) => toggleFaq(item as HTMLElement, true));
   });
 
-  // 2. Date Min-Today Validation
+  // 2. Date Min-Today Validation & Default Today Value
   const dateInputs = document.querySelectorAll('input[type="date"].date-min-today');
   if (dateInputs.length > 0) {
     const today = new Date().toISOString().split("T")[0];
     dateInputs.forEach((input) => {
-      (input as HTMLInputElement).min = today;
+      const el = input as HTMLInputElement;
+      el.min = today;
+      if (!el.value) el.value = today;
     });
   }
+
+  // 2b. Page Context & Dynamic Service Price Sync
+  const pageName =
+    window.location.pathname === "/" ? "Home Page" : window.location.href;
+  document.querySelectorAll(".page-title-hidden").forEach((el) => {
+    if (el instanceof HTMLInputElement) {
+      el.value = pageName;
+    }
+  });
+
+  document
+    .querySelectorAll("form[data-service-prices]:not([data-service-titles])")
+    .forEach((formEl) => {
+      const form = formEl as HTMLFormElement;
+      if (form.dataset.priceInit === "true") return;
+      form.dataset.priceInit = "true";
+
+      const pricesData = form.getAttribute("data-service-prices");
+      const servicePrices = pricesData ? JSON.parse(pricesData) : {};
+      const serviceSelect = form.querySelector(
+        'select[name="Service Required"]',
+      ) as HTMLSelectElement | null;
+      const priceInput = form.querySelector(
+        'input[name="Estimated Price"]',
+      ) as HTMLInputElement | null;
+
+      const updatePrice = () => {
+        if (!serviceSelect || !priceInput) return;
+        const selected = serviceSelect.value;
+        if (selected === "General Enquiry" || selected === "") {
+          priceInput.value = "";
+          priceInput.disabled = true;
+        } else {
+          priceInput.disabled = false;
+          priceInput.value = servicePrices[selected] || "N/A";
+        }
+      };
+
+      if (serviceSelect) {
+        serviceSelect.addEventListener("change", updatePrice);
+        updatePrice();
+      }
+    });
 
   // 3. Web3Forms Dynamic Redirect Origin Setup & Resilient Submission Handler
   const redirectInputs = document.querySelectorAll('.web3-redirect');

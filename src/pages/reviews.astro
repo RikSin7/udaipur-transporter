@@ -134,7 +134,14 @@ const hubData = hubEntry.data;
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       {
         displayReviews.length > 0 ? (
-          <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8 items-stretch">
+          <div
+            class:list={[
+              "grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 items-stretch",
+              displayReviews.length <= 2
+                ? "lg:grid-cols-2 max-w-5xl mx-auto"
+                : "lg:grid-cols-3",
+            ]}
+          >
             {displayReviews.map((review) => (
               <ReviewCard review={review} variant="grid" />
             ))}

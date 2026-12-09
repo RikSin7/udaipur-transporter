@@ -17,10 +17,15 @@ const whatsappUrl = getWhatsAppUrl(site.whatsapp);
 const navLinks = [
   { label: "Services", href: "/services/" },
   { label: "Vehicles", href: "/vehicles/" },
+  { label: "Reviews", href: "/reviews/" },
   { label: "About", href: "/about/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/contact/" },
 ];
+
+const currentPath = Astro.url.pathname;
+const isActiveLink = (href: string) =>
+  currentPath === href || (href !== "/" && currentPath.startsWith(href));
 ---
 
 <header
@@ -83,18 +88,32 @@ const navLinks = [
 
       {/* 2. Primary Navigation (Desktop) */}
       <nav
-        class="hidden lg:flex items-center space-x-8 text-sm font-medium tracking-wide"
+        class="hidden lg:flex items-center space-x-5 xl:space-x-7 text-sm font-medium tracking-wide"
       >
         {
-          navLinks.map((link) => (
-            <a
-              href={link.href}
-              class="group relative text-typography-main hover:text-accent-dark transition-colors py-2"
-            >
-              {link.label}
-              <span class="absolute bottom-0 left-0 w-full h-0.5 bg-accent-dark scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-300 ease-out rounded-full" />
-            </a>
-          ))
+          navLinks.map((link) => {
+            const active = isActiveLink(link.href);
+            return (
+              <a
+                href={link.href}
+                aria-current={active ? "page" : undefined}
+                class:list={[
+                  "group relative transition-colors py-2",
+                  active
+                    ? "text-brand-900 font-semibold"
+                    : "text-typography-main hover:text-accent-dark",
+                ]}
+              >
+                {link.label}
+                <span
+                  class:list={[
+                    "absolute bottom-0 left-0 w-full h-0.5 bg-accent-dark transition-transform origin-left duration-300 ease-out rounded-full",
+                    active ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100",
+                  ]}
+                />
+              </a>
+            );
+          })
         }
       </nav>
 
@@ -209,14 +228,23 @@ const navLinks = [
   >
     <nav class="flex flex-col space-y-1">
       {
-        navLinks.map((link) => (
-          <a
-            href={link.href}
-            class="block px-3 py-2.5 rounded-xl text-base font-medium text-typography-main hover:bg-brand-50 hover:text-accent hover:translate-x-1.5 transition-all duration-300"
-          >
-            {link.label}
-          </a>
-        ))
+        navLinks.map((link) => {
+          const active = isActiveLink(link.href);
+          return (
+            <a
+              href={link.href}
+              aria-current={active ? "page" : undefined}
+              class:list={[
+                "block px-3 py-2.5 rounded-xl text-base transition-all duration-300",
+                active
+                  ? "bg-brand-50 text-brand-900 font-semibold"
+                  : "font-medium text-typography-main hover:bg-brand-50 hover:text-accent-dark hover:translate-x-1.5",
+              ]}
+            >
+              {link.label}
+            </a>
+          );
+        })
       }
     </nav>
 
@@ -249,11 +277,28 @@ const navLinks = [
     if (!btn || btn.dataset.init === "true") return;
     btn.dataset.init = "true";
 
+    const closeMenu = () => {
+      menu?.classList.add("hidden");
+      btn.setAttribute("aria-expanded", "false");
+      openIcon?.classList.remove("hidden");
+      closeIcon?.classList.add("hidden");
+    };
+
     btn.addEventListener("click", () => {
       const isClosed = menu?.classList.toggle("hidden");
       btn.setAttribute("aria-expanded", String(!isClosed));
       openIcon?.classList.toggle("hidden");
       closeIcon?.classList.toggle("hidden");
+    });
+
+    menu?.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMenu);
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && menu && !menu.classList.contains("hidden")) {
+        closeMenu();
+      }
     });
   }
 

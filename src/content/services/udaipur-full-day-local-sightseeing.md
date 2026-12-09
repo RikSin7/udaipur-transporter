@@ -13,7 +13,7 @@ galleryBadge: The Service, In Pictures
 galleryTitle: Local Sightseeing in pictures
 galleryDescription: Experience the rich heritage, lakes, and culture of Udaipur
   with the convenience and safety of a private chauffeur.
-sortOrder: 2
+sortOrder: 3
 published: true
 whoIsThisForHeading: Who this is for
 whoIsThisForContent: Ideal for tourists, families, and photographers who want a

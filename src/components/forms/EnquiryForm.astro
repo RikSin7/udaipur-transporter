@@ -419,25 +419,7 @@ const passengerCounters = [
 
 <script>
   function initFormLogic() {
-    // Set Page URL
-    document.querySelectorAll(".page-title-hidden").forEach((el) => {
-      let pageName = window.location.href;
-      if (window.location.pathname === "/") {
-        pageName = "Home Page";
-      }
-      (el as HTMLInputElement).value = pageName;
-    });
-
-    // Set today's date if empty
-    const today = new Date().toISOString().split("T")[0];
-    const travelDate = document.getElementById(
-      "travelDate",
-    ) as HTMLInputElement;
-    if (travelDate && !travelDate.value) {
-      travelDate.value = today;
-    }
-
-    // 1. Smart Scrolling
+    // Smart Scrolling when arriving via enquiry query/hash
     const params = new URLSearchParams(window.location.search);
     if (params.toString() || window.location.hash.includes("enquiry")) {
       const form = document.querySelector('form[name="travel-enquiry"]');
@@ -451,40 +433,6 @@ const passengerCounters = [
           ) as HTMLInputElement;
           if (firstEmpty) firstEmpty.focus({ preventScroll: true });
         }, 150);
-      }
-    }
-
-    // 2. Dynamic Estimated Price
-    const form = document.querySelector('form[name="travel-enquiry"]');
-    if (form) {
-      const pricesData = form.getAttribute("data-service-prices");
-      const servicePrices = pricesData ? JSON.parse(pricesData) : {};
-      const serviceSelect = document.getElementById(
-        "service",
-      ) as HTMLSelectElement;
-      const priceInput = document.getElementById(
-        "priceLabel",
-      ) as HTMLInputElement;
-
-      const updatePrice = () => {
-        if (!serviceSelect || !priceInput) return;
-        const selected = serviceSelect.value;
-        if (selected === "General Enquiry" || selected === "") {
-          priceInput.value = "";
-          priceInput.disabled = true;
-        } else {
-          priceInput.disabled = false;
-          if (servicePrices[selected]) {
-            priceInput.value = servicePrices[selected];
-          } else {
-            priceInput.value = "N/A";
-          }
-        }
-      };
-
-      if (serviceSelect) {
-        serviceSelect.addEventListener("change", updatePrice);
-        updatePrice(); // Initial run
       }
     }
   }
