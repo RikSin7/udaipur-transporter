@@ -4,7 +4,7 @@ image: "../../assets/images/blog/car-choose.jpg"
 summary: A practical guide to avoiding cramped legroom and overloaded car boots
   on long outstation highway drives from Udaipur.
 publishDate: 2026-07-21
-author: Udaipur Royal Fleet Team
+author: Cabs In Udaipur Fleet Team
 category: Vehicle Guide
 relatedService: tempo-traveller-and-group-transport
 published: true

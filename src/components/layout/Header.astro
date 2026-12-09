@@ -59,9 +59,19 @@ const navLinks = [
         }
         <div class={cn("flex flex-col", site.logo && "hidden md:flex")}>
           <span
-            class="font-serif text-md sm:text-xl font-bold text-brand-900 group-hover:text-accent-dark transition-colors"
+            class="font-serif text-md sm:text-xl font-bold tracking-tight text-brand-900 group-hover:text-accent-dark transition-colors"
           >
-            {site.companyName}
+            {
+              site.companyName === "Cabs In Udaipur" ? (
+                <>
+                  Cabs{" "}
+                  <span class="text-accent-dark font-semibold italic">In</span>{" "}
+                  Udaipur
+                </>
+              ) : (
+                site.companyName
+              )
+            }
           </span>
           <span
             class="text-[9px] sm:text-[10px] text-accent-dark uppercase tracking-[0.2em] font-sans font-medium opacity-90"

@@ -1,11 +1,11 @@
-# Udaipur Royal Transporter
+# Cabs In Udaipur
 
-[![Live Demo](https://img.shields.io/badge/Live_Demo-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://udaipurtransporter.netlify.app)
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Netlify-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://cabsinudaipur.com)
 [![Built with Astro](https://img.shields.io/badge/Built_with-Astro-FF5D01?style=for-the-badge&logo=astro&logoColor=white)](https://astro.build/)
 [![Styled with Tailwind CSS v4](https://img.shields.io/badge/Styled_with-Tailwind_CSS_v4-38B2AC?style=for-the-badge&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
 [![CMS powered by Decap](https://img.shields.io/badge/Content-Decap_CMS-F92672?style=for-the-badge&logo=decap-cms&logoColor=white)](https://decapcms.org/)
 
-**Udaipur Royal Transporter** is a modern, high-performance web application engineered for premium private car hires, dependable airport transfers (Maharana Pratap Airport / Dabok), local sightseeing travel packages, and outstation taxi routes across Rajasthan.
+**Cabs In Udaipur** is a modern, high-performance web application engineered for premium private car hires, dependable airport transfers (Maharana Pratap Airport / Dabok), local sightseeing travel packages, and outstation taxi routes across Rajasthan.
 
 Built for instantaneous load times, rich visual aesthetics, and effortless editorial control, the platform features a Champagne Gold luxury design system, static compilation via modern **Astro**, **Tailwind CSS v4**, and complete headless content management powered by **Decap CMS**.
 
@@ -13,8 +13,8 @@ Built for instantaneous load times, rich visual aesthetics, and effortless edito
 
 ## 🌐 Live Application
 
-👉 **Live Site:** [https://udaipurtransporter.netlify.app](https://udaipurtransporter.netlify.app)  
-👉 **Admin Portal:** [https://udaipurtransporter.netlify.app/admin/](https://udaipurtransporter.netlify.app/admin/) _(Requires Git Gateway / Netlify Identity Auth)_
+👉 **Live Site:** [https://cabsinudaipur.com](https://cabsinudaipur.com)  
+👉 **Admin Portal:** [https://cabsinudaipur.com/admin/](https://cabsinudaipur.com/admin/) _(Requires Git Gateway / Netlify Identity Auth)_
 
 ---
 
@@ -109,8 +109,8 @@ Follow these steps to set up and run the codebase on your machine:
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/craftsys/tsp-www.git
-cd tsp-www
+git clone https://github.com/RikSin7/udaipur-transporter.git
+cd udaipur-transporter
 ```
 
 ### 2. Install Dependencies
@@ -159,4 +159,4 @@ This site leverages **Git Gateway** on Netlify to authenticate editorial team me
 
 ## 📄 License
 
-All rights reserved. Designed and built exclusively for **Udaipur Royal Transporter**.
+All rights reserved. Designed and built exclusively for **Cabs In Udaipur**.

@@ -13,7 +13,7 @@ Please follow these steps in order to set up your website infrastructure. You do
 GitHub is where your website's code and content history will live.
 
 1. Go to [GitHub.com](https://github.com) and create a free account.
-2. Ensure you are logged in, then visit the original code repository provided by your developer: https://github.com/craftsys/tsp-www
+2. Ensure you are logged in, then visit the original code repository provided by your developer: https://github.com/RikSin7/udaipur-transporter
 3. Click the **Fork** button in the top right corner. This creates a complete copy of the website's codebase under your own GitHub account. Your website code is now safely yours!
 
 ### Step 2: Deploy on Netlify

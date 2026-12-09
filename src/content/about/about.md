@@ -1,6 +1,6 @@
 ---
-seoTitle: "About Our Service | Udaipur Royal Transporter"
-seoDesc: "Learn about Udaipur Royal Transporter — transparent, straightforward private taxi hiring and outstation travel across Rajasthan with local operators."
+seoTitle: "About Our Service | Cabs In Udaipur"
+seoDesc: "Learn about Cabs In Udaipur — transparent, straightforward private taxi hiring and outstation travel across Rajasthan with local operators."
 title: "Straightforward Private Transport in Udaipur"
 subtitle: "We believe booking a private taxi in Rajasthan should be simple, transparent, and personal. Skip automated call centers and complex pricing algorithms by communicating directly with a trusted local transport provider."
 badge: "Our Identity & Approach"
@@ -72,6 +72,6 @@ ecosystemCards:
     linkText: "Get In Touch"
 ---
 
-Udaipur Royal Transporter is built on a simple idea: visitors and local travellers should be able to arrange a cab without confusion about the service, vehicle or next step. Our “royal” standard is practical—thoughtful attention, a suitable vehicle and details explained before you decide.
+Cabs In Udaipur is built on a simple idea: visitors and local travellers should be able to arrange a cab without confusion about the service, vehicle or next step. Our standard is practical—thoughtful attention, a suitable vehicle and details explained before you decide.
 
 Based in Udaipur, we assist with airport and railway transfers, local sightseeing, outstation travel, group vehicles and event transport. Every request is followed up by a person; this website does not automatically confirm a trip.

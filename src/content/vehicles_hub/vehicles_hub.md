@@ -1,5 +1,5 @@
 ---
-seoTitle: "Our Fleet | Udaipur Royal Transporter"
+seoTitle: "Our Fleet | Cabs In Udaipur"
 seoDesc: "Browse our fleet of private taxis, sedans, SUVs, and tempo travellers for comfortable travel in Udaipur and Rajasthan."
 badge: "Premium Vehicle Fleet"
 title: "Our Fleet"

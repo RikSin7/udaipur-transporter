@@ -2,7 +2,7 @@
 title: "How Udaipur Airport Pickup Works: Step-by-Step Guide"
 summary: "A complete walkthrough of arriving at Maharana Pratap Airport (Dabok), locating your driver, and handling flight delays without stress."
 publishDate: "2026-07-25"
-author: "Udaipur Royal Dispatch Team"
+author: "Cabs In Udaipur Dispatch Team"
 category: "Airport Transfers"
 image: "../../assets/images/blog/airport-pickup.jpg"
 relatedService: "udaipur-airport-transfer"

@@ -4,7 +4,7 @@ image: "../../assets/images/blog/private-taxi.jpg"
 summary: "Understand the math behind outstation taxi tariffs: fuel, driver
   allowances, toll taxes, monument parking fees, and border rules."
 publishDate: 2026-07-18
-author: Udaipur Royal Tariff Desk
+author: Cabs In Udaipur Tariff Desk
 category: Pricing & Quotes
 relatedService: local-car-rental-with-driver
 published: true
@@ -13,7 +13,7 @@ featured: false
 
 In the Indian tourist transport industry, pricing confusion usually stems from quotes that sound suspiciously cheap at first glance, only to be inflated later by unexpected "actuals" like highway toll plaza receipts, driver overnight food allowances, and inter-city state taxes.
 
-At Udaipur Royal Transporter, we operate on a strict **Owner-Approved Fact Policy**. Before you confirm any trip, we break down exactly what your tariff covers and where third-party actuals apply. Here is how private taxi billing mathematically works across Rajasthan.
+At Cabs In Udaipur, we operate on a strict **Owner-Approved Fact Policy**. Before you confirm any trip, we break down exactly what your tariff covers and where third-party actuals apply. Here is how private taxi billing mathematically works across Rajasthan.
 
 ### 1. Base Fare vs. Third-Party Actuals
 

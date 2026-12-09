@@ -67,11 +67,21 @@ const whatsappUrl = getWhatsAppUrl(site.whatsapp);
             }
             <h3
               class={cn(
-                "font-serif text-2xl font-bold text-white tracking-wide",
+                "font-serif text-2xl font-bold text-white tracking-tight",
                 site.logo && "hidden md:block",
               )}
             >
-              {site.companyName}
+              {
+                site.companyName === "Cabs In Udaipur" ? (
+                  <>
+                    Cabs{" "}
+                    <span class="text-accent font-semibold italic">In</span>{" "}
+                    Udaipur
+                  </>
+                ) : (
+                  site.companyName
+                )
+              }
             </h3>
           </div>
 

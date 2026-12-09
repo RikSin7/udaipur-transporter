@@ -6,7 +6,7 @@ import sitemap from "@astrojs/sitemap";
 
 // https://astro.build/config
 export default defineConfig({
-  site: "https://udaipurtransporter.netlify.app",
+  site: process.env.URL || "https://cabsinudaipur.com",
   vite: {
     plugins: [tailwindcss()],
   },

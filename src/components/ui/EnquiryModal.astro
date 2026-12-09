@@ -10,6 +10,7 @@ const publishedServices = sortPublishedByOrder(allServices);
 const settingsEntry = await getEntry("settings", "site");
 if (!settingsEntry) throw new Error("Missing site.md file");
 const web3formsAccessKey = settingsEntry.data.web3formsAccessKey || "";
+const companyName = settingsEntry.data.companyName;
 
 const servicePrices = publishedServices.reduce(
   (acc, s) => {
@@ -107,12 +108,12 @@ const passengerCounters = [
         <input
           type="hidden"
           name="subject"
-          value="New Modal Travel Quote Request | Udaipur Transporter"
+          value={`New Modal Travel Quote Request | ${companyName}`}
         />
         <input
           type="hidden"
           name="from_name"
-          value="Udaipur Royal Transporter Web Form"
+          value={`${companyName} Web Form`}
         />
         <input
           type="hidden"
@@ -120,7 +121,7 @@ const passengerCounters = [
           class="web3-redirect"
           value={Astro.site
             ? new URL("/thank-you/", Astro.site).toString()
-            : "https://udaipurtransporter.netlify.app/thank-you/"}
+            : "https://cabsinudaipur.com/thank-you/"}
         />
         <input type="checkbox" name="botcheck" class="hidden" />
         <input type="hidden" name="form-name" value="modal-travel-enquiry" />
@@ -201,7 +202,7 @@ const passengerCounters = [
               minlength="10"
               maxlength="15"
               pattern="[\+\-0-9\s\(\)]{10,15}"
-              placeholder="+91 70458 36164"
+              placeholder="+91 98765 43210"
               class={cn(
                 inputBaseClasses,
                 "placeholder:text-shadow-typography-muted font-normal",

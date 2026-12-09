@@ -1,5 +1,5 @@
 ---
-seoTitle: "Frequently Asked Questions | Udaipur Royal Transporter"
+seoTitle: "Frequently Asked Questions | Cabs In Udaipur"
 seoDesc: "Clear answers on private taxi rates, outstation terms, vehicle bookings, driver protocols, and payment terms for Udaipur travel."
 badge: "Operational Transparency"
 title: "Frequently Asked Questions"

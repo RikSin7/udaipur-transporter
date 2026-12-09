@@ -26,6 +26,7 @@ const publishedServices = sortPublishedByOrder(allServices);
 const publishedVehicles = sortPublishedByOrder(allVehicles);
 if (!settingsEntry) throw new Error("Missing site.md file");
 const web3formsAccessKey = settingsEntry.data.web3formsAccessKey || "";
+const companyName = settingsEntry.data.companyName;
 
 const servicePrices = publishedServices.reduce(
   (acc, s) => {
@@ -88,20 +89,18 @@ const passengerCounters = [
   <input
     type="hidden"
     name="subject"
-    value="New Detailed Travel Enquiry | Udaipur Transporter"
+    value={`New Detailed Travel Enquiry | ${companyName}`}
   />
-  <input
-    type="hidden"
-    name="from_name"
-    value="Udaipur Royal Transporter Web Form"
-  />
+  <input type="hidden" name="from_name" value={`${companyName} Web Form`} />
   <input
     type="hidden"
     name="redirect"
     class="web3-redirect"
-    value={Astro.site
-      ? new URL("/thank-you/", Astro.site).toString()
-      : "https://udaipurtransporter.netlify.app/thank-you/"}
+    value={
+      Astro.site
+        ? new URL("/thank-you/", Astro.site).toString()
+        : "https://cabsinudaipur.com/thank-you/"
+    }
   />
   <input
     type="checkbox"
@@ -123,9 +122,9 @@ const passengerCounters = [
   <div class="space-y-4">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
       <div class="md:col-span-6">
-        <label for="name" class="block text-xs font-bold uppercase mb-1.5"
-          >Name <span class="text-red-500">*</span></label
-        >
+        <label for="name" class="block text-xs font-bold uppercase mb-1.5">
+          Name <span class="text-red-500">*</span>
+        </label>
         <input
           type="text"
           id="name"
@@ -140,9 +139,9 @@ const passengerCounters = [
         />
       </div>
       <div class="md:col-span-6">
-        <label for="phone" class="block text-xs font-bold uppercase mb-1.5"
-          >Mobile <span class="text-red-500">*</span></label
-        >
+        <label for="phone" class="block text-xs font-bold uppercase mb-1.5">
+          Mobile <span class="text-red-500">*</span>
+        </label>
         <input
           type="tel"
           id="phone"
@@ -154,7 +153,7 @@ const passengerCounters = [
           pattern="[\+\-0-9\s\(\)]{10,15}"
           title="Please enter a valid phone number"
           required
-          placeholder="+91 70458 36164"
+          placeholder="+91 98765 43210"
           class={inputBaseClasses}
         />
       </div>
@@ -168,9 +167,10 @@ const passengerCounters = [
         <label
           for="service"
           class="flex justify-between text-xs font-bold uppercase mb-1.5"
-          ><span>Required Service</span>
-          <span class="font-normal text-[11px]">(Optional)</span></label
         >
+          <span>Required Service</span>
+          <span class="font-normal text-[11px]">(Optional)</span>
+        </label>
         <div class="relative">
           <select
             id="service"
@@ -185,26 +185,22 @@ const passengerCounters = [
             disabled={!!defaultService}
           >
             <option value="General Enquiry">General Enquiry</option>
-            {
-              publishedServices.map((s) => (
-                <option
-                  value={s.data.title}
-                  selected={defaultService === s.data.title}
-                >
-                  {s.data.title}
-                </option>
-              ))
-            }
+            {publishedServices.map((s) => (
+              <option
+                value={s.data.title}
+                selected={defaultService === s.data.title}
+              >
+                {s.data.title}
+              </option>
+            ))}
           </select>
-          {
-            defaultService && (
-              <input
-                type="hidden"
-                name="Service Required"
-                value={defaultService}
-              />
-            )
-          }
+          {defaultService && (
+            <input
+              type="hidden"
+              name="Service Required"
+              value={defaultService}
+            />
+          )}
           <IconChevronDown
             class="absolute right-4 top-1/2 -translate-y-1/2 text-brand-900/50 pointer-events-none"
             size={18}
@@ -215,9 +211,10 @@ const passengerCounters = [
         <label
           for="vehicle"
           class="flex justify-between text-xs font-bold uppercase mb-1.5"
-          ><span>Vehicle Preference</span>
-          <span class="font-normal text-[11px]">(Optional)</span></label
         >
+          <span>Vehicle Preference</span>
+          <span class="font-normal text-[11px]">(Optional)</span>
+        </label>
         <div class="relative">
           <select
             id="vehicle"
@@ -232,26 +229,22 @@ const passengerCounters = [
             disabled={!!defaultVehicle}
           >
             <option value="General Recommendation">Recommend a Vehicle</option>
-            {
-              publishedVehicles.map((v) => (
-                <option
-                  value={v.data.title}
-                  selected={defaultVehicle === v.data.title}
-                >
-                  {v.data.title} ({v.data.passengers} Max)
-                </option>
-              ))
-            }
+            {publishedVehicles.map((v) => (
+              <option
+                value={v.data.title}
+                selected={defaultVehicle === v.data.title}
+              >
+                {v.data.title} ({v.data.passengers} Max)
+              </option>
+            ))}
           </select>
-          {
-            defaultVehicle && (
-              <input
-                type="hidden"
-                name="Vehicle Preference"
-                value={defaultVehicle}
-              />
-            )
-          }
+          {defaultVehicle && (
+            <input
+              type="hidden"
+              name="Vehicle Preference"
+              value={defaultVehicle}
+            />
+          )}
           <IconChevronDown
             class="absolute right-4 top-1/2 -translate-y-1/2 text-brand-900/50 pointer-events-none"
             size={18}
@@ -265,9 +258,9 @@ const passengerCounters = [
   <div class="space-y-4 pt-2">
     <div class="grid grid-cols-1 md:grid-cols-12 gap-5">
       <div class="md:col-span-4 min-w-0">
-        <label for="pickup" class="block text-xs font-bold uppercase mb-1.5"
-          >Pickup Location <span class="text-red-500">*</span></label
-        >
+        <label for="pickup" class="block text-xs font-bold uppercase mb-1.5">
+          Pickup Location <span class="text-red-500">*</span>
+        </label>
         <input
           type="text"
           id="pickup"
@@ -281,9 +274,9 @@ const passengerCounters = [
         />
       </div>
       <div class="md:col-span-4 min-w-0">
-        <label for="drop" class="block text-xs font-bold uppercase mb-1.5"
-          >Drop Location <span class="text-red-500">*</span></label
-        >
+        <label for="drop" class="block text-xs font-bold uppercase mb-1.5">
+          Drop Location <span class="text-red-500">*</span>
+        </label>
         <input
           type="text"
           id="drop"
@@ -300,9 +293,10 @@ const passengerCounters = [
         <label
           for="travelDate"
           class="flex justify-between text-xs font-bold uppercase mb-1.5"
-          ><span>Travel Date</span>
-          <span class="font-normal text-[11px]">(Optional)</span></label
         >
+          <span>Travel Date</span>
+          <span class="font-normal text-[11px]">(Optional)</span>
+        </label>
         <input
           type="date"
           id="travelDate"
@@ -319,77 +313,74 @@ const passengerCounters = [
   {/* Section 4: Passengers */}
   <div class="space-y-4 pt-2">
     <div class="grid grid-cols-2 md:grid-cols-12 gap-5 pt-3">
-      {
-        passengerCounters.map((c) => (
-          <div class={c.span}>
-            <label
-              for={c.id}
-              class="flex justify-between text-xs font-bold uppercase mb-1.5"
+      {passengerCounters.map((c) => (
+        <div class={c.span}>
+          <label
+            for={c.id}
+            class="flex justify-between text-xs font-bold uppercase mb-1.5"
+          >
+            <span>{c.label}</span>{" "}
+            {c.sub && <span class="font-normal text-[10px]">{c.sub}</span>}
+          </label>
+          <div class="relative flex items-center h-13 bg-surface rounded-xl border border-brand-100 focus-within:ring-2 focus-within:ring-cta transition-all overflow-hidden">
+            <button
+              type="button"
+              class="qty-minus w-12 h-full flex justify-center items-center hover:bg-brand-50"
+              data-target={c.id}
+              aria-label={`Decrease ${c.label}`}
             >
-              <span>{c.label}</span>{" "}
-              {c.sub && <span class="font-normal text-[10px]">{c.sub}</span>}
-            </label>
-            <div class="relative flex items-center h-13 bg-surface rounded-xl border border-brand-100 focus-within:ring-2 focus-within:ring-cta transition-all overflow-hidden">
-              <button
-                type="button"
-                class="qty-minus w-12 h-full flex justify-center items-center hover:bg-brand-50"
-                data-target={c.id}
-                aria-label={`Decrease ${c.label}`}
-              >
-                <IconMinus size={18} />
-              </button>
-              <input
-                type="number"
-                inputmode="numeric"
-                id={c.id}
-                name={c.name}
-                min={c.min}
-                max={c.max}
-                required
-                value={c.val}
-                class="flex-1 w-full text-center outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none font-medium"
-              />
-              <button
-                type="button"
-                class="qty-plus w-12 h-full flex justify-center items-center hover:bg-brand-50"
-                data-target={c.id}
-                aria-label={`Increase ${c.label}`}
-              >
-                <IconPlus size={18} />
-              </button>
-            </div>
+              <IconMinus size={18} />
+            </button>
+            <input
+              type="number"
+              inputmode="numeric"
+              id={c.id}
+              name={c.name}
+              min={c.min}
+              max={c.max}
+              required
+              value={c.val}
+              class="flex-1 w-full text-center outline-none bg-transparent [appearance:textfield] [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-inner-spin-button]:appearance-none font-medium"
+            />
+            <button
+              type="button"
+              class="qty-plus w-12 h-full flex justify-center items-center hover:bg-brand-50"
+              data-target={c.id}
+              aria-label={`Increase ${c.label}`}
+            >
+              <IconPlus size={18} />
+            </button>
           </div>
-        ))
-      }
+        </div>
+      ))}
     </div>
   </div>
   {/* Section 5: Message & Submit */}
   <div class="pt-2">
-    <label for="message" class="block text-xs font-bold uppercase mb-1.5"
-      >Additional Message</label
-    >
+    <label for="message" class="block text-xs font-bold uppercase mb-1.5">
+      Additional Message
+    </label>
     <textarea
       id="message"
       name="Additional Message"
       rows="3"
       maxlength="500"
       placeholder="Any special requests or requirements..."
-      class={inputBaseClasses}></textarea>
+      class={inputBaseClasses}
+    ></textarea>
   </div>
 
   <div class="pt-4 border-t border-brand-100">
-    <label
-      class="flex items-start gap-3 cursor-pointer mb-6 text-xs text-typography-muted"
-    >
+    <label class="flex items-start gap-3 cursor-pointer mb-6 text-xs text-typography-muted">
       <input
         type="checkbox"
         required
         class="mt-0.5 rounded border-brand-100 shrink-0 text-cta focus:ring-cta"
       />
-      <span
-        >I agree to be contacted via Phone, Email, or WhatsApp. This is an
-        inquiry, not a confirmed booking.</span
-      >
+      <span>
+        I agree to be contacted via Phone, Email, or WhatsApp. This is an
+        inquiry, not a confirmed booking.
+      </span>
     </label>
     <button
       type="submit"

@@ -86,7 +86,7 @@ workflowSteps:
 reviewsSection:
   badge: "What Travellers Say"
   heading: "Customer Reviews"
-  description: "Read genuine feedback from families, couples, and international travellers who hired private cabs and drivers with Udaipur Royal Transporter."
+  description: "Read genuine feedback from families, couples, and international travellers who hired private cabs and drivers with Cabs In Udaipur."
 
 # 7. Plan Your Trip (Blog) Section Header
 blogSection:

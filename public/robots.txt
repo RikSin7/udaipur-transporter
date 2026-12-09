@@ -3,4 +3,4 @@ Allow: /
 Disallow: /admin/
 Disallow: /thank-you/
 
-Sitemap: https://udaipurtransporter.netlify.app/sitemap-index.xml
+Sitemap: https://cabsinudaipur.com/sitemap-index.xml

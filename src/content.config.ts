@@ -243,7 +243,7 @@ const contactCollection = defineCollection({
       })
       .default({
         label: "Call Us Directly",
-        title: "+91 70458 36164",
+        title: "+91 9928451997",
         desc: "Speak directly with our Udaipur dispatch team for immediate cab bookings and urgent route inquiries.",
         badgeText: "Available for Immediate Assistance",
       }),
@@ -380,7 +380,7 @@ const homeCollection = defineCollection({
     reviewsSection: z.object({
       badge: z.string().default("What Travellers Say"),
       heading: z.string().default("Customer Reviews"),
-      description: z.string().default("Read genuine feedback from families, couples, and international travellers who hired private cabs and drivers with Udaipur Royal Transporter."),
+      description: z.string().default("Read genuine feedback from families, couples, and international travellers who hired private cabs and drivers with Cabs In Udaipur."),
     }),
 
     // 7. Plan Your Trip (Blog) Section Header
