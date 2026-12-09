@@ -1,167 +1,98 @@
-# Client Handover Guide: Website Management & Setup
+# Client Handover Guide — Cabs In Udaipur
 
-Welcome to your new website! This guide will help you set up and manage your website.
-
----
-
-## 1. Initial Setup: Taking Ownership of Your Website
-
-Please follow these steps in order to set up your website infrastructure. You don't need to be a developer to do this, but follow the steps carefully.
-
-### Step 1: Create a GitHub Account & Fork the Codebase
-
-GitHub is where your website's code and content history will live.
-
-1. Go to [GitHub.com](https://github.com) and create a free account.
-2. Ensure you are logged in, then visit the original code repository provided by your developer: https://github.com/RikSin7/udaipur-transporter
-3. Click the **Fork** button in the top right corner. This creates a complete copy of the website's codebase under your own GitHub account. Your website code is now safely yours!
-
-### Step 2: Deploy on Netlify
-
-Netlify is the hosting platform that makes your website live on the internet.
-
-1. Go to [Netlify.com](https://netlify.com) and sign up using your new GitHub account.
-2. In your Netlify dashboard, click **Add new site** -> **Import an existing project**.
-3. Choose **GitHub** and authorize Netlify to access your repositories.
-4. Select the repository you just forked in Step 1.
-5. Netlify will automatically detect that this is an **Astro** website. The default settings are already correct:
-   - **Build command:** `npm run build`
-   - **Publish directory:** `dist`
-6. Click **Deploy site**. Wait a few minutes, and Netlify will provide a live link to your new website!
-
-### Step 3: Set Up Web3Forms (For Customer Emails)
-
-Web3Forms is the service that sends customer form submissions directly to your email.
-
-1. Go to [Web3Forms.com](https://web3forms.com) and sign up using the email address where you want to receive customer enquiries.
-2. You will receive an **Access Key** (it looks like a long string of letters and numbers, e.g., `12345678-abcd-1234-abcd-1234567890ab`).
-3. Once you have logged into your Decap CMS (see Step 4 below on how to enable this), go to **Pages & Settings** -> **Site Settings**.
-4. Scroll down to the **Web3Forms Access Key** field and paste your new key there.
-5. Click **Publish**. Netlify will automatically rebuild your site with your new access key, and all future forms will go straight to your email!
-
-### Step 4: Enable the Content Management System (Decap CMS)
-
-To allow you to easily edit text and images without touching code, you need to enable the CMS in Netlify.
-
-1. In your Netlify Site dashboard, click on **Site configuration** (or Site settings) on the left sidebar.
-2. Scroll down and click on **Identity**, then click **Enable Identity**.
-3. Under **Registration preferences**, change it from "Open" to **Invite only** (so strangers can't freely edit your site).
-4. Scroll down to **Services** -> **Git Gateway** and click **Enable Git Gateway**. This connects the CMS to your GitHub repo.
-5. Go back to the top of the **Identity** tab and click **Invite users**. Enter your own email address to invite yourself as an admin.
-6. Check your email, click the invite link, and set a password. You can now access your CMS at `yourwebsite.com/admin/`!
+Welcome to your website, **Cabs In Udaipur**!  
+Your website is live, mobile-friendly, and connected to a private **Content Manager (CMS)** so you can update rates, vehicles, photos, contact details, and customer reviews anytime—without writing a single line of code.
 
 ---
 
-## 2. Project Overview
+## 🔗 Your Website Links
 
-Your website is built for speed, security, and ease of use. It separates **Content** from **Code**, meaning you can update text and images safely without touching the underlying source code.
+- **Live Website:** [https://cabsinudaipur.com](https://cabsinudaipur.com)
+- **Admin Dashboard (CMS):** [https://cabsinudaipur.com/admin/](https://cabsinudaipur.com/admin/)
 
-- **Astro:** The ultra-fast framework used to build and generate your website.
-- **Decap CMS:** Your user-friendly content management dashboard.
-- **GitHub:** Securely stores your website's code and content history.
-- **Netlify:** Hosts your website and automatically updates it when you publish changes.
-- **Web3Forms:** Processes customer enquiries and delivers them to your inbox.
+*(Bookmark the Admin Dashboard link on your phone or laptop for quick access.)*
 
 ---
 
-## 3. How Your Website Works
+## 1. First-Time Login (Takes 1 Minute)
 
-Your website relies on two completely independent systems.
+Everything technical (hosting, domain connection, and email forms) is already set up for you. To access your admin dashboard for the first time:
 
-### A. The Website & Content System
+1. Check your registered email inbox for an **invitation email** (subject: *"You have been invited to join..."*). *(Check Spam/Promotions if you don't see it within a few minutes.)*
+2. Click the **Accept the invite** link in that email.
+3. Choose a strong password and save it.
+4. You will be logged straight into **`https://cabsinudaipur.com/admin/`**.
 
-This is how your website updates when you change text or images:
-`You edit content in Decap CMS → Decap saves the change to GitHub → Netlify detects the GitHub change → Astro rebuilds the website → the updated website goes live.`
-
-### B. The Customer Enquiry System
-
-This is how customers contact you (changes in the CMS do not affect this):
-`Customer (via Website Form) -> Web3Forms -> Your Business Email`
+Next time you want to make changes, simply visit `https://cabsinudaipur.com/admin/` and log in with your email and password.
 
 ---
 
-## 4. Managing Content with Decap CMS
+## 2. How Customer Enquiries Reach You
 
-**Decap CMS** is your admin panel. You will log in here to update your website. Once set up, access it by adding `/admin/` to your website URL (e.g., `www.yourwebsite.com/admin/`).
+Your website connects customers to you through three direct channels:
 
-### What Can You Change?
-
-You can safely update:
-
-- **Site Settings** (Contact info, logos, global SEO)
-- **Services & Vehicles** (Descriptions, pricing details, amenities)
-- **Pages** (Home, About, Contact, Privacy, Terms)
-- **Blog & FAQs**
-- **Customer Reviews**
-
-### How to Publish Changes
-
-1. Log in to the CMS and edit your content.
-2. Click **Publish**.
-3. **Wait a few minutes.** Because your website is highly optimized and statically generated, Netlify needs a moment to rebuild the pages. The changes will appear live shortly after.
-
-### Important: Content Validation
-
-The website uses strict validation (Zod schemas) to check content during the build. If required data is missing or invalid, the build may fail rather than publishing an invalid version of the website. If this happens, contact your developer.
+1. **WhatsApp Buttons (Instant & Unlimited):** Every service card, vehicle card, and enquiry section has a WhatsApp button pre-filled with the service/vehicle name the customer was viewing.
+2. **Direct Call Buttons:** Clicking any phone number opens a direct call to your mobile number.
+3. **Website Enquiry Forms (Email):** Forms send customer trip details straight to your email inbox via **Web3Forms**.
+   - **Monthly Allowance:** The free Web3Forms plan includes **250 email enquiries per month**.
+   - **Built-in Backup:** If a visitor ever has weak internet or the monthly email limit is reached, the form automatically displays your **WhatsApp** and **Call Now** buttons so you never lose a booking lead.
 
 ---
 
-## 5. SEO & Best Practices
+## 3. What You Can Update in the Admin Dashboard (`/admin/`)
 
-- **SEO Fields:** Most CMS pages include fields for SEO Title and Description. Use these to control how your pages appear on Google.
-- **Images:** Always compress images before uploading them. Large images slow down your website and increase bandwidth usage.
-- **Blogging:** Use the blog to answer real customer questions and link naturally to your services. Useful content beats keyword stuffing.
+Inside **Cabs In Udaipur Admin**, everything is organized into clean sections on the left sidebar:
 
----
-
-## 6. Client vs. Developer Responsibilities
-
-By completing the initial setup, **you (the client) fully own the core accounts** (GitHub, Netlify, Domain, Web3Forms). You can grant a developer access when needed without losing ownership.
-
-### You (The Content Administrator) Should:
-
-- Update text, images, services, and blogs via Decap CMS.
-- Manage your business email for form enquiries.
-- Keep your hosting and domain subscriptions active.
-
-### A Developer Should Handle:
-
-- Design and layout changes (CSS/Tailwind).
-- Adding entirely new features or website sections.
-- Fixing complex code or build errors.
-- Configuring new integrations.
+* **Pages & Settings $\rightarrow$ Site Settings:**
+  * Phone number, WhatsApp number *(enter digits with country code, e.g. `919928451997`)*, business email, and office address.
+  * Social media & Google Maps links *(leave blank if you don't have a profile yet—blank icons automatically stay hidden)*.
+  * Top Announcement Bar *(toggle on/off for seasonal offers or important notices)*.
+  * Web3Forms Access Key *(already configured—only change if you switch your enquiry email later)*.
+* **Services:** Update service titles, starting fares, inclusions/exclusions, FAQs, and photo galleries. *(Use the **Outstation Travel** and **Group and Event Travel** categories whenever you want to add new outstation or wedding packages!)*
+* **Vehicles:** Add or edit cars (e.g., Innova Crysta, Ertiga, Tempo Traveller), seat counts, luggage capacity, amenities, and photos.
+* **Customer Reviews:** Add real passenger testimonials, ratings, and trip names. *(Set **Featured on Home** to show them on the homepage.)*
+* **FAQs & Blog Articles:** Answer common customer questions and publish helpful Udaipur travel tips.
 
 ---
 
-## 7. Common Questions (FAQ)
+## 4. Important Rules Before Clicking "Publish"
 
-**Do I need to know how to code?**
-No. All regular content updates are done through the user-friendly Decap CMS interface.
+### A. Batch Your Edits (Save Free Hosting Credits)
+Every time you click **Publish**, the hosting server rebuilds your website so it stays fast and secure (usually takes **1–2 minutes**).
+* The free hosting tier includes **300 monthly credits** (each Publish uses 15 credits).
+* **Best practice:** Make all your text/price/photo changes in one sitting before clicking **Publish**, rather than clicking Publish 15 times in a month for small word tweaks.
 
-**Why doesn't my change appear immediately?**
-Publishing triggers a new build. It takes a few minutes for Netlify to generate the new files. Check back shortly!
+### B. Compress Photos Before Uploading
+* Always keep uploaded photos **under 200 KB** (around `1200px–1600px` wide).
+* Heavy 5 MB camera/phone photos slow down loading for travelers on mobile networks and use extra bandwidth credits.
 
-**Can I create a brand new category?**
-Only if the CMS provides a specific field for it. Adding a new category often requires a developer to create a new layout or route in the code.
-
-**What happens if I publish a mistake?**
-Simply log back into the CMS, correct the mistake, and click Publish again.
-
-**Can I change the website design from the CMS?**
-No. The CMS is strictly for managing _content_ (text and images). Design changes require a developer to update the Astro code.
+### C. Required Fields & Safe Updates
+* The website checks required fields (such as valid emails, titles, and numbers) before going live.
+* If something required is missing or invalid, the rebuild stops safely—your existing live website will **not** crash or go blank.
 
 ---
 
-## 8. Simple Troubleshooting Guide
+## 5. SEO & Growth Tips
 
-- **Typo or incorrect text?** -> Log into Decap CMS and fix it.
-- **Not receiving customer emails?** -> Check your spam/junk folder first. Then check the Web3Forms account and its current submission allowance. If the website form itself appears broken, contact your developer.
-- **Website looks broken or has a new error?** -> Contact your developer.
-- **Website is completely offline?** -> Check your domain registrar (is the domain renewed?) and Netlify account.
+- **Add Your Social & Google Business Links:** Once your Google Business Profile, Instagram, or TripAdvisor pages are ready, paste their URLs in **Site Settings** and click Publish—the icons will appear in your footer automatically.
+- **Keep Reviews Fresh:** Adding real customer reviews (especially for airport pickups and outstation Rajasthan trips) is the fastest way to build trust with new tourists.
+- **Don't Keyword-Stuff:** Write clear, honest descriptions of your cars, luggage space, and inclusions (tolls, parking, state taxes). Tourists value clarity over hype.
 
 ---
 
-## 9. Final Security Notes
+## 6. Support & Ownership
 
-- **Keep your infrastructure independent.** Ensure you own the Netlify, GitHub, and Domain accounts. Don't leave them permanently tied to a developer's personal email.
-- **Never share passwords in the CMS.** The CMS is for public-facing website content only.
+- **What you manage day-to-day:** Updating prices, adding vehicles/services, publishing reviews/blogs, and replying to customer WhatsApp messages, calls, and emails.
+- **When to contact your developer:** Layout/design changes, adding new website features, or if a Publish build fails to update after 5 minutes.
+- **Full Account Ownership:** If you ever want the GitHub code repository or Netlify hosting account transferred directly under your own personal accounts, your developer can transfer them anytime.
+
+---
+
+## 7. Quick Troubleshooting
+
+| Problem | What to Do |
+| :--- | :--- |
+| **My CMS edit isn't showing on the site yet** | Wait **2–3 minutes** and refresh your browser (`Ctrl+Shift+R` / `Cmd+Shift+R`). Rebuilding takes a moment. |
+| **Not receiving form enquiry emails** | Check your **Spam / Junk** folder first. Next, check if you exceeded the **250/month** Web3Forms limit (or test a form yourself). |
+| **Forgot `/admin/` password** | Go to `https://cabsinudaipur.com/admin/`, click **Forgot password?**, and reset via your email. |
+| **Website shows an error or won't update** | Contact your developer with a screenshot of the message. |

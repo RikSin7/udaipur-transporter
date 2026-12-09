@@ -266,7 +266,7 @@ collections:
               name: "seoDesc",
               widget: "text",
               required: false,
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
               hint: "Max 160 characters",
             }
           - { label: "Title", name: "title", widget: "string" }
@@ -455,9 +455,26 @@ collections:
               public_folder: "/",
             }
           - { label: "Company Name", name: "companyName", widget: "string" }
+          - {
+              label: "Header Tagline / Subtitle",
+              name: "tagline",
+              widget: "string",
+              required: false,
+              default: "Private Taxi & Car Rental",
+              hint: "Short subtitle displayed beneath the company name in the header",
+            }
           - { label: "Phone Number", name: "phone", widget: "string" }
           - { label: "WhatsApp Number", name: "whatsapp", widget: "string" }
-          - { label: "Email", name: "email", widget: "string" }
+          - {
+              label: "Email",
+              name: "email",
+              widget: "string",
+              pattern:
+                [
+                  '^[^\s@]+@[^\s@]+\.[^\s@]+$',
+                  "Please enter a valid email address without spaces",
+                ],
+            }
           - { label: "Address", name: "address", widget: "string" }
           - {
               label: "Operating Hours",
@@ -580,7 +597,7 @@ collections:
               name: "seoDesc",
               widget: "text",
               required: false,
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
               hint: "Max 160 characters",
             }
           - {
@@ -680,7 +697,7 @@ collections:
               name: "seoDesc",
               widget: "text",
               required: false,
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
               hint: "Max 160 characters",
             }
           - {
@@ -714,7 +731,7 @@ collections:
               name: "seoDesc",
               widget: "text",
               required: false,
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
               hint: "Max 160 characters",
             }
           - {
@@ -756,7 +773,7 @@ collections:
               label: "SEO Description",
               name: "seoDesc",
               widget: "text",
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
             }
           - { label: "Hero Badge", name: "badge", widget: "string" }
           - { label: "Hero Title", name: "title", widget: "string" }
@@ -774,7 +791,7 @@ collections:
             add_to_top: false
             allow_add: false
             allow_delete: false
-            label_singleton: "Category"
+            label_singular: "Category"
             fields:
               - {
                   label: "Category Name (Fixed)",
@@ -836,7 +853,7 @@ collections:
               label: "SEO Description",
               name: "seoDesc",
               widget: "text",
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
             }
           - { label: "Hero Badge", name: "badge", widget: "string" }
           - { label: "Hero Title", name: "title", widget: "string" }
@@ -869,7 +886,7 @@ collections:
               label: "SEO Description",
               name: "seoDesc",
               widget: "text",
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
             }
           - { label: "Hero Badge", name: "badge", widget: "string" }
           - { label: "Hero Title", name: "title", widget: "string" }
@@ -892,7 +909,7 @@ collections:
               label: "SEO Description",
               name: "seoDesc",
               widget: "text",
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
             }
           - { label: "Hero Badge", name: "badge", widget: "string" }
           - { label: "Hero Title", name: "title", widget: "string" }
@@ -958,7 +975,7 @@ collections:
               label: "SEO Description",
               name: "seoDesc",
               widget: "text",
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
             }
           - { label: "Hero Badge", name: "badge", widget: "string" }
           - { label: "Hero Title", name: "title", widget: "string" }
@@ -973,7 +990,7 @@ collections:
               label: "SEO Description",
               name: "seoDesc",
               widget: "text",
-              pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
             }
           - { label: "Page Heading", name: "title", widget: "string" }
           - { label: "Confirmation Message", name: "message", widget: "text" }
@@ -1138,7 +1155,7 @@ collections:
           label: "Summary",
           name: "summary",
           widget: "string",
-          pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+          pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
           hint: "Max 160 characters",
         }
       - {
@@ -1159,7 +1176,8 @@ collections:
           label: "Fallback Hero Title (When Gallery has 0 images)",
           name: "heroTitle",
           widget: "string",
-          hint: "This field is required. Provide a descriptive title.",
+          required: false,
+          hint: "Optional. Defaults to Service Title if left blank.",
         }
       - {
           label: "Fallback Hero Description (When Gallery has 0 images)",
@@ -1186,24 +1204,28 @@ collections:
           label: "Gallery Section Badge",
           name: "galleryBadge",
           widget: "string",
+          required: false,
           default: "The Service, In Pictures",
         }
       - {
           label: "Gallery Section Title",
           name: "galleryTitle",
           widget: "string",
-          hint: "This field is required. Provide a descriptive title.",
+          required: false,
+          hint: "Optional. Defaults to '<Title> in pictures' if left blank.",
         }
       - {
           label: "Gallery Section Description",
           name: "galleryDescription",
           widget: "text",
+          required: false,
           default: "See the key moments in this service, from meeting your driver to arriving comfortably at your stay.",
         }
       - {
           label: "Sort Order",
           name: "sortOrder",
           widget: "number",
+          value_type: "int",
           default: 10,
         }
       - {
@@ -1218,17 +1240,20 @@ collections:
           label: "Who This Is For (Section Heading)",
           name: "whoIsThisForHeading",
           widget: "string",
+          required: false,
           default: "Who this is for",
         }
       - {
           label: "Who This Is For (Description Text)",
           name: "whoIsThisForContent",
           widget: "text",
+          required: false,
         }
       - {
           label: "Who This Is For (Pills)",
           name: "whoIsThisFor",
           widget: "list",
+          required: false,
           hint: "Add short tags like 'Families & couples' or 'Solo travellers'",
         }
 
@@ -1236,6 +1261,7 @@ collections:
       - label: "What's Covered (Grid Items)"
         name: "whatsCovered"
         widget: "list"
+        required: false
         fields:
           - { label: "Title", name: "title", widget: "string" }
           - { label: "Description", name: "description", widget: "text" }
@@ -1243,6 +1269,7 @@ collections:
           label: "What's Covered Disclaimer / Note",
           name: "whatsCoveredNote",
           widget: "text",
+          required: false,
           hint: "e.g., Coverage examples above are explanatory. Share your exact flight, hotel or route in the enquiry and we'll confirm the plan.",
         }
 
@@ -1268,14 +1295,16 @@ collections:
           - { label: "Answer", name: "answer", widget: "text" }
 
       # 5. Approved Tariff & Pricing Rules
-      - label: "Pricing & Tariff Details"
+      - label: "Pricing & Tariff Details (Leave Amount blank for 'Ask for Price')"
         name: "pricing"
         widget: "object"
+        required: false
         fields:
           - {
               label: "Heading / Prefix",
               name: "prefix",
               widget: "string",
+              required: false,
               default: "Starting from",
               hint: "e.g., Starting from",
             }
@@ -1283,42 +1312,49 @@ collections:
               label: "Amount",
               name: "amount",
               widget: "string",
-              hint: "e.g., ₹899",
+              required: false,
+              hint: "e.g., ₹899. Leave blank to show 'Ask for Price / Custom Quote'.",
             }
           - {
               label: "Short Label",
               name: "shortLabel",
               widget: "string",
+              required: false,
               hint: "e.g., onwards, per trip",
             }
           - {
               label: "Unit Description",
               name: "unit",
               widget: "string",
+              required: false,
               hint: "e.g., Airport to city, sedan",
             }
           - {
               label: "Last Updated Date",
               name: "lastUpdated",
               widget: "string",
+              required: false,
               hint: "e.g., Jul 2026",
             }
           - {
               label: "Inclusions",
               name: "inclusions",
               widget: "list",
+              required: false,
               hint: "e.g., Toll taxes, Parking fees",
             }
           - {
               label: "Exclusions",
               name: "exclusions",
               widget: "list",
+              required: false,
               hint: "e.g., Monument entry fees",
             }
           - {
               label: "Booking Disclaimer / Notice",
               name: "disclaimer",
               widget: "text",
+              required: false,
               default: "Sending a request does not confirm a trip. We contact you directly to confirm vehicle availability and final details.",
             }
           - {
@@ -1368,18 +1404,21 @@ collections:
           label: "Passengers",
           name: "passengers",
           widget: "number",
+          value_type: "int",
           hint: "Max comfortable passenger capacity (e.g., 4, 6, 12)",
         }
       - {
           label: "Luggage Count",
           name: "luggage",
           widget: "number",
+          value_type: "int",
           hint: "Recommended large bags capacity (e.g., 3, 5, 10)",
         }
       - {
           label: "Total Seats",
           name: "seats",
           widget: "number",
+          value_type: "int",
           required: false,
           hint: "Total seat count in vehicle (e.g., 5, 7, 13)",
         }
@@ -1387,6 +1426,7 @@ collections:
           label: "Amenities",
           name: "amenities",
           widget: "list",
+          required: false,
           hint: "Add feature badges like 'Air Conditioned', 'Pushback Seats', 'Music System', 'Carrier'",
         }
       - {
@@ -1399,6 +1439,7 @@ collections:
           label: "Sort Order",
           name: "sortOrder",
           widget: "number",
+          value_type: "int",
           default: 10,
           hint: "Lower numbers appear first on the vehicle fleet page",
         }
@@ -1440,6 +1481,7 @@ collections:
           label: "Order",
           name: "sortOrder",
           widget: "number",
+          value_type: "int",
           default: 10,
           hint: "Lower numbers (1, 2, 3) appear higher in the FAQ accordion",
         }
@@ -1479,6 +1521,7 @@ collections:
           label: "Rating (1-5)",
           name: "rating",
           widget: "number",
+          value_type: "int",
           default: 5,
           min: 1,
           max: 5,
@@ -1521,6 +1564,7 @@ collections:
           label: "Sort Order",
           name: "sortOrder",
           widget: "number",
+          value_type: "int",
           default: 10,
         }
 
@@ -1549,7 +1593,7 @@ collections:
           label: "Summary",
           name: "summary",
           widget: "text",
-          pattern: ["^.{0,160}$", "Maximum 160 characters allowed"],
+          pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
           hint: "Keep under 160 characters. Displayed on article preview cards and Google search results",
         }
       - { label: "Publish Date", name: "publishDate", widget: "datetime" }

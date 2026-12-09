@@ -3,64 +3,97 @@ import { glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { formatCurrencyAmount } from './utils/helpers';
 
+// Normalize empty strings / null values produced when Decap CMS clears optional fields
+const emptyToUndefined = <T extends z.ZodTypeAny>(schema: T) =>
+  z.preprocess((v) => (v === "" || v === null ? undefined : v), schema);
+
+const optionalString = () => emptyToUndefined(z.string().optional());
+const optionalSeoDesc = () =>
+  emptyToUndefined(z.string().max(160, "Keep SEO description under 160 characters").optional());
+const stringArray = () =>
+  z.preprocess((v) => (v === null || v === undefined ? [] : v), z.array(z.string())).default([]);
+const sortOrderField = () =>
+  z.preprocess(
+    (v) => (v === "" || v === null || v === undefined ? 10 : v),
+    z.coerce.number(),
+  ).default(10);
+
 const servicesCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/services" }),
   schema: ({ image }) => z.object({
     title: z.string(),
     category: z.string(),
     summary: z.string().max(160, "Keep summary under 160 characters for SEO cards"),
-    image: image().optional(),
-    gallery: z.array(
-      z.union([
-        z.object({
-          url: image(),
-          isPrimary: z.boolean().default(false).optional(),
-        }),
-        image().transform((val) => ({ url: val, isPrimary: false })),
-      ])
+    image: emptyToUndefined(image().optional()),
+    gallery: z.preprocess(
+      (v) => (v === null || v === undefined ? [] : v),
+      z.array(
+        z.union([
+          z.object({
+            url: image(),
+            isPrimary: z.boolean().default(false).optional(),
+          }),
+          image().transform((val) => ({ url: val, isPrimary: false })),
+        ])
+      ),
     ).default([]),
-    galleryBadge: z.string().optional(),
-    galleryTitle: z.string().optional(),
-    galleryDescription: z.string().optional(),
-    heroBadge: z.string().optional(),
-    heroTitle: z.string(),
-    heroDescription: z.string().optional(),
-    sortOrder: z.number().default(10),
+    galleryBadge: optionalString(),
+    galleryTitle: optionalString(),
+    galleryDescription: optionalString(),
+    heroBadge: optionalString(),
+    heroTitle: optionalString(),
+    heroDescription: optionalString(),
+    sortOrder: sortOrderField(),
     published: z.boolean().default(true),
 
     // 1. Who This Is For
-    whoIsThisForHeading: z.string(),
-    whoIsThisForContent: z.string(),
-    whoIsThisFor: z.array(z.string()),
+    whoIsThisForHeading: optionalString(),
+    whoIsThisForContent: optionalString(),
+    whoIsThisFor: stringArray(),
 
     // 2. What's Covered (2x2 Grid with Title & Description)
-    whatsCovered: z.array(z.object({
-      title: z.string(),
-      description: z.string(),
-    })),
-    whatsCoveredNote: z.string(),
+    whatsCovered: z.preprocess(
+      (v) => (v === null || v === undefined ? [] : v),
+      z.array(z.object({
+        title: z.string(),
+        description: z.string(),
+      })),
+    ).default([]),
+    whatsCoveredNote: optionalString(),
 
     // 3. Suitable Vehicles (Links to vehicle IDs like 'sedan', 'suv', 'tempo-traveller')
-    suitableVehicles: z.array(z.string()).optional(),
+    suitableVehicles: stringArray(),
 
     // 4. Service-Specific FAQs
-    faqs: z.array(z.object({
-      question: z.string(),
-      answer: z.string(),
-    })).optional(),
+    faqs: z.preprocess(
+      (v) => (v === null || v === undefined ? [] : v),
+      z.array(z.object({
+        question: z.string(),
+        answer: z.string(),
+      })),
+    ).default([]),
 
-    // 5. Approved Tariff & Pricing Rules
-    pricing: z.object({
-      prefix: z.string().optional(), // e.g., "Starting from"
-      amount: z.union([z.string(), z.number()]).transform(formatCurrencyAmount),
-      shortLabel: z.string(), // e.g., "onwards, per trip"
-      unit: z.string(), // e.g., "Airport to city, sedan"
-      lastUpdated: z.union([z.string(), z.date()]).transform((val) => val instanceof Date ? val.toISOString().slice(0, 10) : val),
-      inclusions: z.array(z.string()),
-      exclusions: z.array(z.string()),
-      disclaimer: z.string(), // e.g., "Sending a request does not confirm a trip..."
-      notes: z.string().optional(),
-    }),
+    // 5. Approved Tariff & Pricing Rules (optional to support "Ask for Price" services)
+    pricing: emptyToUndefined(
+      z.object({
+        prefix: optionalString(),
+        amount: z.preprocess(
+          (v) => (v === null || v === undefined ? "" : v),
+          z.union([z.string(), z.number()]).transform(formatCurrencyAmount),
+        ).optional(),
+        shortLabel: optionalString(),
+        unit: optionalString(),
+        lastUpdated: emptyToUndefined(
+          z.union([z.string(), z.date()]).transform((val) =>
+            val instanceof Date ? val.toISOString().slice(0, 10) : val,
+          ).optional(),
+        ),
+        inclusions: stringArray(),
+        exclusions: stringArray(),
+        disclaimer: optionalString(),
+        notes: optionalString(),
+      }).optional(),
+    ),
   }),
 });
 
@@ -68,13 +101,13 @@ const vehiclesCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/vehicles" }),
   schema: ({ image }) => z.object({
     title: z.string(),
-    passengers: z.number(),
-    luggage: z.number(),
-    seats: z.number().optional(),
-    amenities: z.array(z.string()),
-    image: image().optional(),
-    imageNote: z.enum(["Actual Vehicle", "Representative Vehicle"]).optional(),
-    sortOrder: z.number().default(10),
+    passengers: z.coerce.number().int(),
+    luggage: z.coerce.number().int(),
+    seats: emptyToUndefined(z.coerce.number().int().optional()),
+    amenities: stringArray(),
+    image: emptyToUndefined(image().optional()),
+    imageNote: emptyToUndefined(z.enum(["Actual Vehicle", "Representative Vehicle"]).optional()),
+    sortOrder: sortOrderField(),
     published: z.boolean().default(true),
     summary: z.string(),
   }),
@@ -83,32 +116,40 @@ const vehiclesCollection = defineCollection({
 const settingsCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/settings" }),
   schema: ({ image }) => z.object({
-    logo: image().optional(),
-    favicon: z.string().optional(),
+    logo: emptyToUndefined(image().optional()),
+    favicon: optionalString(),
     companyName: z.string(),
+    tagline: z.preprocess(
+      (v) => (v === null || v === undefined ? "Private Taxi & Car Rental" : v),
+      z.string(),
+    ).default("Private Taxi & Car Rental"),
     phone: z.union([z.string(), z.number()]).transform(val => String(val)),
     whatsapp: z.union([z.string(), z.number()]).transform(val => String(val)),
-    email: z.string().email(),
+    email: z.preprocess((v) => (typeof v === "string" ? v.trim() : v), z.email()),
     address: z.string(),
     operatingHours: z.string(),
     serviceArea: z.string(),
     seoDefaultTitle: z.string(),
     seoDefaultDesc: z.string(),
-    seoDefaultImage: z.string().optional(),
-    socialLinks: z.object({
-      facebook: z.string().optional(),
-      instagram: z.string().optional(),
-      tripadvisor: z.string().optional(),
-      googleMaps: z.string().optional(),
-    }).optional(),
-    footerTagline: z.string().optional(),
-    footerDisclaimer: z.string().optional(),
-    announcementBar: z.object({
-      enabled: z.boolean().default(false),
-      text: z.string().optional(),
-      link: z.string().optional(),
-    }).optional(),
-    web3formsAccessKey: z.string().optional(),
+    seoDefaultImage: optionalString(),
+    socialLinks: emptyToUndefined(
+      z.object({
+        facebook: optionalString(),
+        instagram: optionalString(),
+        tripadvisor: optionalString(),
+        googleMaps: optionalString(),
+      }).optional(),
+    ),
+    footerTagline: optionalString(),
+    footerDisclaimer: optionalString(),
+    announcementBar: emptyToUndefined(
+      z.object({
+        enabled: z.boolean().default(false),
+        text: optionalString(),
+        link: optionalString(),
+      }).optional(),
+    ),
+    web3formsAccessKey: optionalString(),
   }),
 });
 
@@ -123,7 +164,7 @@ const faqsCollection = defineCollection({
       "Vehicles & Drivers",
       "Outstation Routes"
     ]).default("General & Booking"),
-    sortOrder: z.number().default(10),
+    sortOrder: sortOrderField(),
     published: z.boolean().default(true),
   }),
 });
@@ -136,8 +177,8 @@ const blogCollection = defineCollection({
     publishDate: z.union([z.string(), z.date()]).transform((val) => val instanceof Date ? val.toISOString().slice(0, 10) : val),
     author: z.string().default("Transport Editorial Team"),
     category: z.enum(["Vehicle Guide", "Airport Transfers", "Pricing & Quotes", "Travel Tips"]).default("Travel Tips"),
-    image: image().optional(),
-    relatedService: z.string().optional(),
+    image: emptyToUndefined(image().optional()),
+    relatedService: optionalString(),
     published: z.boolean().default(true),
     featured: z.boolean().default(false),
   }),
@@ -146,17 +187,17 @@ const blogCollection = defineCollection({
 const aboutCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/about" }),
   schema: ({ image }) => z.object({
-    seoTitle: z.string().optional(),
-    seoDesc: z.string().max(160, "Keep SEO description under 160 characters").optional(),
+    seoTitle: optionalString(),
+    seoDesc: optionalSeoDesc(),
     title: z.string(),
     subtitle: z.string(),
     badge: z.string(),
     storyBadge: z.string().default("Who We Are"),
     storyHeading: z.string().default("Our Story"),
-    storyEnquiryBtnText: z.string().default("Send Travel Enquiry"),
-    storyWhatsappBtnText: z.string().default("Chat With Us"),
-    image: image().optional(),
-    heroImage: image().optional(),
+    storyEnquiryBtnText: emptyToUndefined(z.string().default("Send Travel Enquiry")),
+    storyWhatsappBtnText: emptyToUndefined(z.string().default("Chat With Us")),
+    image: emptyToUndefined(image().optional()),
+    heroImage: emptyToUndefined(image().optional()),
     // 1. How We Work Section
     howWeWorkBadge: z.string().default("Operational Standards"),
     howWeWorkHeading: z.string().default("How we work"),
@@ -222,12 +263,9 @@ const aboutCollection = defineCollection({
 const contactCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/contact" }),
   schema: ({ image }) => z.object({
-    heroImage: image().optional(),
-    seoTitle: z.string().optional(),
-    seoDesc: z
-      .string()
-      .max(160, "Keep SEO description under 160 characters")
-      .optional(),
+    heroImage: emptyToUndefined(image().optional()),
+    seoTitle: optionalString(),
+    seoDesc: optionalSeoDesc(),
     badge: z.string(),
     title: z.string(),
     subtitle: z.string(),
@@ -276,15 +314,15 @@ const contactCollection = defineCollection({
     locationHeading: z.string(),
     locationSubheading: z.string(),
     locationDesc: z.string(),
-    googleMapsUrl: z.string().optional(),
+    googleMapsUrl: optionalString(),
   }),
 });
 
 const privacyCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/privacy" }),
   schema: z.object({
-    seoTitle: z.string().optional(),
-    seoDesc: z.string().max(160, "Keep SEO description under 160 characters").optional(),
+    seoTitle: optionalString(),
+    seoDesc: optionalSeoDesc(),
     badge: z.string(),
     title: z.string(),
     subtitle: z.string(),
@@ -295,8 +333,8 @@ const privacyCollection = defineCollection({
 const termsCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/terms" }),
   schema: z.object({
-    seoTitle: z.string().optional(),
-    seoDesc: z.string().max(160, "Keep SEO description under 160 characters").optional(),
+    seoTitle: optionalString(),
+    seoDesc: optionalSeoDesc(),
     badge: z.string(),
     title: z.string(),
     subtitle: z.string(),
@@ -310,14 +348,14 @@ const reviewCollection = defineCollection({
     author: z.string(),
     location: z.string().default("Verified Traveller"),
     service: z.string(), // e.g., "Airport Pickup & 2-Day Sightseeing"
-    rating: z.number().int().min(1).max(5).default(5),
+    rating: z.coerce.number().int().min(1).max(5).default(5),
     date: z.union([z.string(), z.date()]).transform((val) => val instanceof Date ? val.toISOString().slice(0, 10) : val), // e.g., "October 2025"
     comment: z.string(),
     verified: z.boolean().default(true),
-    image: image().optional(),
+    image: emptyToUndefined(image().optional()),
     featured: z.boolean().default(true),
     published: z.boolean().default(true),
-    sortOrder: z.number().default(10),
+    sortOrder: sortOrderField(),
   }),
 });
 
@@ -407,7 +445,7 @@ const homeCollection = defineCollection({
 const servicesHubCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/services_hub" }),
   schema: ({ image }) => z.object({
-    heroImage: image().optional(),
+    heroImage: emptyToUndefined(image().optional()),
     seoTitle: z.string(),
     seoDesc: z.string(),
     badge: z.string(),
@@ -425,7 +463,7 @@ const servicesHubCollection = defineCollection({
 const vehiclesHubCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/vehicles_hub" }),
   schema: ({ image }) => z.object({
-    heroImage: image().optional(),
+    heroImage: emptyToUndefined(image().optional()),
     seoTitle: z.string(),
     seoDesc: z.string(),
     badge: z.string(),
@@ -451,7 +489,7 @@ const reviewsHubCollection = defineCollection({
 const blogHubCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/blog_hub" }),
   schema: ({ image }) => z.object({
-    heroImage: image().optional(),
+    heroImage: emptyToUndefined(image().optional()),
     seoTitle: z.string(),
     seoDesc: z.string(),
     badge: z.string(),
@@ -459,9 +497,9 @@ const blogHubCollection = defineCollection({
     description: z.string(),
     bannerHeading: z.string(),
     bannerDesc: z.string(),
-    bannerButtonText: z.string().optional(),
-    bannerButtonUrl: z.string().optional(),
-    bannerWhatsappText: z.string().optional(),
+    bannerButtonText: optionalString(),
+    bannerButtonUrl: optionalString(),
+    bannerWhatsappText: optionalString(),
     articleCtaBadge: z.string(),
     articleCtaTitle: z.string(),
     articleCtaDesc: z.string(),

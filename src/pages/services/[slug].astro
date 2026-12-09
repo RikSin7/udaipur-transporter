@@ -88,7 +88,7 @@ if (!site) throw new Error("Missing settings/site.md");
 
 const callUrl = getCallUrl(site.phone);
 const whatsappUrl = getWhatsAppUrl(site.whatsapp, title);
-const hasPrice = !!pricing?.amount;
+const hasPrice = Boolean(pricing?.amount);
 const priceLabel = pricing?.shortLabel || "Ask for Price";
 
 // Reassurance Bullets for Sidebar
@@ -183,26 +183,31 @@ const reassurances = [
           }
 
           {
-            hasPrice && (
+            pricing && hasPrice && (
               <div class="bg-surface-card border border-brand-100 rounded-2xl p-6 sm:p-8 shadow-sm">
                 <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-brand-100 pb-6 mb-6">
                   <div>
                     <h2 class="font-serif text-2xl font-bold text-brand-900">
                       Price
                     </h2>
-                    <p class="text-xs text-typography-muted mt-0.5">
-                      {pricing.unit}{" "}
-                      {pricing.lastUpdated &&
-                        `· Last updated ${pricing.lastUpdated}`}
-                    </p>
+                    {(pricing.unit || pricing.lastUpdated) && (
+                      <p class="text-xs text-typography-muted mt-0.5">
+                        {pricing.unit}
+                        {pricing.unit && pricing.lastUpdated && " · "}
+                        {pricing.lastUpdated &&
+                          `Last updated ${pricing.lastUpdated}`}
+                      </p>
+                    )}
                   </div>
                   <div class="text-right">
                     <span class="font-serif text-3xl sm:text-4xl font-bold text-brand-900 block">
                       {pricing.amount}
                     </span>
-                    <span class="text-xs text-typography-muted">
-                      {pricing.shortLabel}
-                    </span>
+                    {pricing.shortLabel && (
+                      <span class="text-xs text-typography-muted">
+                        {pricing.shortLabel}
+                      </span>
+                    )}
                   </div>
                 </div>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 text-xs sm:text-sm">
@@ -339,7 +344,7 @@ const reassurances = [
               >
               <div class="flex items-baseline gap-2 mt-1">
                 <span class="font-serif text-4xl font-bold text-brand-900"
-                  >{hasPrice ? pricing.amount : "Custom Quote"}</span
+                  >{pricing && hasPrice ? pricing.amount : "Custom Quote"}</span
                 >
                 <span class="text-xs text-typography-muted">{priceLabel}</span>
               </div>
