@@ -8,8 +8,6 @@ gallery:
     isPrimary: false
   - url: "../../assets/images/blog/blog-night.jpg"
     isPrimary: false
-  - url: "../../assets/images/services/udaipur-transfer.jpg"
-    isPrimary: false
   - url: "../../assets/images/services/river.jpg"
     isPrimary: false
 galleryBadge: "The Service, In Pictures"

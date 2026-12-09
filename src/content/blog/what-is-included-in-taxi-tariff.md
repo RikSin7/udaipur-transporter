@@ -6,7 +6,7 @@ summary: "Understand the math behind outstation taxi tariffs: fuel, driver
 publishDate: 2026-07-18
 author: Cabs In Udaipur Tariff Desk
 category: Pricing & Quotes
-relatedService: local-car-rental-with-driver
+relatedService: local-car-with-driver
 published: true
 featured: false
 ---

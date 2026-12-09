@@ -69,6 +69,9 @@ const whatsappUrl = getWhatsAppUrl(site.whatsapp, `Article Inquiry: ${title}`);
 const blogHubEntry = await getEntry("blog_hub", "blog_hub");
 if (!blogHubEntry) throw new Error("Missing blog_hub.md file");
 
+const pageTitle =
+  title.length > 44 ? title : `${title} | ${site.companyName}`;
+
 const blogCta = {
   badge: blogHubEntry.data.articleCtaBadge,
   title: blogHubEntry.data.articleCtaTitle,
@@ -77,7 +80,7 @@ const blogCta = {
 ---
 
 <BaseLayout
-  title={`${title} | ${site.companyName}`}
+  title={pageTitle}
   description={summary}
   type="article"
   publishDate={publishDate}
@@ -122,7 +125,7 @@ const blogCta = {
             class="bg-surface-card border border-brand-100 rounded-2xl p-6 sm:p-10 shadow-sm"
           >
             <div
-              class="prose md:prose-lg max-w-none prose-headings:font-serif prose-headings:text-brand-900 prose-p:text-typography-muted prose-p:leading-relaxed prose-li:text-typography-muted prose-strong:text-brand-900 prose-a:text-accent prose-blockquote:border-l-accent prose-blockquote:bg-surface-alt/50 prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-lg"
+              class="prose md:prose-lg max-w-none prose-headings:font-serif prose-headings:text-brand-900 prose-p:text-typography-muted prose-p:leading-relaxed prose-li:text-typography-muted prose-strong:text-brand-900 prose-a:text-accent-dark prose-blockquote:border-l-accent prose-blockquote:bg-surface-alt/50 prose-blockquote:py-2 prose-blockquote:px-4 prose-blockquote:rounded-r-lg"
             >
               <Content />
             </div>

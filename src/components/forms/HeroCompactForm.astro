@@ -2,12 +2,21 @@
 import { getCollection, getEntry } from "astro:content";
 import { IconArrowRight, IconBolt, IconChevronDown } from "@tabler/icons-astro";
 import { cn } from "../../utils/cn";
-import { sortPublishedByOrder } from "../../utils/helpers";
+import {
+  sortPublishedByOrder,
+  getWhatsAppUrl,
+  getCallUrl,
+} from "../../utils/helpers";
 
 const settingsEntry = await getEntry("settings", "site");
 if (!settingsEntry) throw new Error("Missing site.md file");
 const web3formsAccessKey = settingsEntry.data.web3formsAccessKey || "";
 const companyName = settingsEntry.data.companyName;
+const whatsappUrl = getWhatsAppUrl(
+  settingsEntry.data.whatsapp,
+  "Quick Travel Quote",
+);
+const callUrl = getCallUrl(settingsEntry.data.phone);
 
 // Fetch Published Services & Sort by Order to Populate Dropdown Server-Side
 const allServices = await getCollection("services");
@@ -48,6 +57,8 @@ const inputBaseClasses =
     action="https://api.web3forms.com/submit"
     class="space-y-4"
     data-service-prices={JSON.stringify(servicePrices)}
+    data-whatsapp-url={whatsappUrl}
+    data-call-url={callUrl}
   >
     <input type="hidden" name="access_key" value={web3formsAccessKey} />
     <input
@@ -96,10 +107,10 @@ const inputBaseClasses =
           maxlength="60"
           autocomplete="name"
           autocapitalize="words"
-          placeholder="Hrithik Roshan"
+          placeholder="Riya Sharma"
           class={cn(
             inputBaseClasses,
-            "placeholder:text-shadow-typography-muted font-normal",
+            "placeholder:text-typography-muted font-normal",
           )}
         />
       </div>
@@ -126,7 +137,7 @@ const inputBaseClasses =
           placeholder="+91 98765 43210"
           class={cn(
             inputBaseClasses,
-            "placeholder:text-shadow-typography-muted font-normal",
+            "placeholder:text-typography-muted font-normal",
           )}
         />
       </div>
@@ -202,7 +213,7 @@ const inputBaseClasses =
           placeholder="Airport"
           class={cn(
             inputBaseClasses,
-            "placeholder:text-shadow-typography-muted font-normal",
+            "placeholder:text-typography-muted font-normal",
           )}
         />
       </div>
@@ -226,7 +237,7 @@ const inputBaseClasses =
           placeholder="Hotel"
           class={cn(
             inputBaseClasses,
-            "placeholder:text-shadow-typography-muted font-normal",
+            "placeholder:text-typography-muted font-normal",
           )}
         />
       </div>

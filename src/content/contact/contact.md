@@ -1,5 +1,6 @@
 ---
 title: "Contact Our Udaipur Team"
+seoDesc: "Book private cabs in Udaipur directly with local coordinators. Call, WhatsApp, or send your itinerary for airport, sightseeing, and outstation quotes."
 badge: "Direct Local Communication"
 subtitle: "Skip automated call centers. Connect directly with the transport coordinators who allocate your vehicle and schedule your driver. We are ready to answer your questions and provide straightforward tariffs."
 directChannelsHeading: "Direct Contact Channels"
@@ -21,8 +22,8 @@ emailCard:
   title: "Email Us"
   desc: "Best suited for detailed multi-day Rajasthan tour itineraries, corporate billing requests, and event transport."
   badgeText: "Written tariff quotes & invoices"
-locationHeading: "Central Udaipur Location"
-locationSubheading: "Located Near Historic Old City"
-locationDesc: "Our central garage location allows our drivers to reach lakeside hotels around Lake Pichola, Fateh Sagar, and Udaipur City Railway Station rapidly without traffic delays."
-googleMapsUrl: "https://maps.google.com/?q=Udaipur+City+Palace"
+locationHeading: "Udaipur Dispatch Base"
+locationSubheading: "Sector 9, Saweena Girwa, Udaipur"
+locationDesc: "Based in Sector 9, Saweena (313002), our local dispatch team reaches Udaipur City Railway Station, Lake Pichola, Fateh Sagar, and city hotels quickly without delays."
+googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=129+D+Block+Sector+9+Saweena+Girwa+Udaipur+Rajasthan+313002"
 ---

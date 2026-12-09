@@ -1,0 +1,90 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { getWhatsAppUrl } from "../utils/helpers";
+import {
+  IconArrowLeft,
+  IconCar,
+  IconBrandWhatsapp,
+  IconMapPinOff,
+} from "@tabler/icons-astro";
+
+const settingsEntry = await getEntry("settings", "site");
+if (!settingsEntry) throw new Error("Missing site.md file");
+const site = settingsEntry.data;
+
+const whatsappUrl = getWhatsAppUrl(
+  site.whatsapp,
+  "404 Page / Cab Enquiry",
+);
+---
+
+<BaseLayout
+  title={`Page Not Found | ${site.companyName}`}
+  description="The page you requested could not be found. Browse our Udaipur taxi services, vehicle fleet, or message us on WhatsApp."
+  noindex={true}
+>
+  <section
+    class="py-20 sm:py-28 bg-surface min-h-[65vh] flex flex-col justify-center items-center"
+  >
+    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <div
+        class="w-20 h-20 bg-brand-900 border-2 border-brand-800 text-accent rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm"
+      >
+        <IconMapPinOff size={36} stroke={2} />
+      </div>
+
+      <span
+        class="text-xs font-bold uppercase tracking-widest text-accent-dark bg-brand-100/60 px-3 py-1 rounded-full inline-block mb-4"
+      >
+        Error 404
+      </span>
+
+      <h1
+        class="font-serif text-3xl sm:text-5xl font-bold text-brand-900 tracking-tight mb-4"
+      >
+        Page Not Found
+      </h1>
+
+      <p
+        class="text-typography-muted text-base sm:text-lg mb-10 leading-relaxed max-w-xl mx-auto"
+      >
+        The page you are looking for may have moved or no longer exists. You can
+        return home, explore our cab services, or chat with us directly on
+        WhatsApp.
+      </p>
+
+      <div class="flex flex-wrap items-center justify-center gap-3.5">
+        <a
+          href="/"
+          class="inline-flex items-center justify-center gap-2 bg-brand-900 hover:bg-brand-800 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition-all text-xs sm:text-sm active:scale-95 group uppercase"
+        >
+          <IconArrowLeft
+            size={18}
+            stroke={2}
+            class="text-accent group-hover:-translate-x-1 transition-transform"
+          />
+          <span>Back to Home</span>
+        </a>
+
+        <a
+          href="/services/"
+          class="inline-flex items-center justify-center gap-2 bg-surface-card border border-brand-200 hover:border-brand-900 text-brand-900 font-bold px-6 py-3.5 rounded-xl shadow-sm transition-all text-xs sm:text-sm active:scale-95 uppercase"
+        >
+          <IconCar size={18} stroke={2} class="text-accent-dark" />
+          <span>View Services</span>
+        </a>
+
+        <a
+          href={whatsappUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center justify-center gap-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition-all text-xs sm:text-sm active:scale-95 uppercase"
+        >
+          <IconBrandWhatsapp size={18} stroke={2} />
+          <span>WhatsApp Us</span>
+        </a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,6 +1,10 @@
 ---
 import { getCollection, getEntry } from "astro:content";
-import { sortPublishedByOrder } from "../../utils/helpers";
+import {
+  sortPublishedByOrder,
+  getWhatsAppUrl,
+  getCallUrl,
+} from "../../utils/helpers";
 import { IconSend, IconMinus, IconPlus, IconX } from "@tabler/icons-astro";
 import { cn } from "../../utils/cn";
 
@@ -11,6 +15,11 @@ const settingsEntry = await getEntry("settings", "site");
 if (!settingsEntry) throw new Error("Missing site.md file");
 const web3formsAccessKey = settingsEntry.data.web3formsAccessKey || "";
 const companyName = settingsEntry.data.companyName;
+const whatsappUrl = getWhatsAppUrl(
+  settingsEntry.data.whatsapp,
+  "Modal Travel Quote Request",
+);
+const callUrl = getCallUrl(settingsEntry.data.phone);
 
 const servicePrices = publishedServices.reduce(
   (acc, s) => {
@@ -58,7 +67,7 @@ const passengerCounters = [
 
 <dialog
   id="enquiry-modal"
-  class="backdrop:bg-brand-950/80 backdrop:backdrop-blur-sm bg-transparent w-full max-w-2xl m-auto p-4 sm:p-6 open:animate-in open:fade-in open:zoom-in-95 duration-300 rounded-2xl"
+  class="backdrop:bg-brand-950/80 backdrop:backdrop-blur-sm bg-transparent w-full max-w-[calc(100%-2rem)] sm:max-w-2xl m-auto p-0 outline-none focus:outline-none open:animate-in open:fade-in open:zoom-in-95 duration-300 rounded-2xl"
   aria-labelledby="modal-title"
 >
   <div
@@ -103,6 +112,8 @@ const passengerCounters = [
         class="space-y-4"
         data-service-prices={JSON.stringify(servicePrices)}
         data-service-titles={JSON.stringify(serviceTitles)}
+        data-whatsapp-url={whatsappUrl}
+        data-call-url={callUrl}
       >
         <input type="hidden" name="access_key" value={web3formsAccessKey} />
         <input
@@ -180,10 +191,10 @@ const passengerCounters = [
               minlength="2"
               maxlength="60"
               autocomplete="name"
-              placeholder="Hrithik Roshan"
+              placeholder="Riya Sharma"
               class={cn(
                 inputBaseClasses,
-                "placeholder:text-shadow-typography-muted font-normal",
+                "placeholder:text-typography-muted font-normal",
               )}
             />
           </div>
@@ -205,7 +216,7 @@ const passengerCounters = [
               placeholder="+91 98765 43210"
               class={cn(
                 inputBaseClasses,
-                "placeholder:text-shadow-typography-muted font-normal",
+                "placeholder:text-typography-muted font-normal",
               )}
             />
           </div>
@@ -247,7 +258,7 @@ const passengerCounters = [
               placeholder="Airport"
               class={cn(
                 inputBaseClasses,
-                "placeholder:text-shadow-typography-muted font-normal",
+                "placeholder:text-typography-muted font-normal",
               )}
             />
           </div>
@@ -266,7 +277,7 @@ const passengerCounters = [
               placeholder="Hotel"
               class={cn(
                 inputBaseClasses,
-                "placeholder:text-shadow-typography-muted font-normal",
+                "placeholder:text-typography-muted font-normal",
               )}
             />
           </div>
@@ -330,7 +341,7 @@ const passengerCounters = [
             placeholder="Any special requests..."
             class={cn(
               inputBaseClasses,
-              "placeholder:text-shadow-typography-muted font-normal",
+              "placeholder:text-typography-muted font-normal",
             )}></textarea>
         </div>
 
@@ -500,6 +511,9 @@ const passengerCounters = [
 
       modal.showModal();
       document.body.style.overflow = "hidden";
+      (
+        document.getElementById("modal-name") as HTMLInputElement | null
+      )?.focus({ preventScroll: true });
     }
   }
 

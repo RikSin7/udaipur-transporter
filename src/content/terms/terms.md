@@ -1,5 +1,6 @@
 ---
 title: "Terms and Conditions of Service"
+seoDesc: "Read our operational terms for cab bookings in Udaipur, including quotation validity, waiting times, luggage guidelines, and safety policies."
 badge: "Operational Policy"
 subtitle: "By using our website and submitting travel inquiries, you agree to these operational terms governing pricing validity, vehicle allocation, and booking responsibilities."
 lastUpdated: "21 July 2026"

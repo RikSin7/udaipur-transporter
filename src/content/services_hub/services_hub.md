@@ -1,6 +1,6 @@
 ---
 seoTitle: "Our Transport Services | Cabs In Udaipur"
-seoDesc: "Explore owner-approved private transport services in Udaipur. Transparent airport transfers, flexible local car rentals with driver, and outstation Rajasthan taxis."
+seoDesc: "Explore private cab services in Udaipur — airport and railway transfers, full-day sightseeing, local car hire with driver, and outstation travel."
 badge: "Our Services"
 title: "Private transport for every kind of Udaipur trip"
 description: "Transfers, local travel, outstation and group transport. Open a service to see what it covers, suitable vehicles and, where approved, its price."

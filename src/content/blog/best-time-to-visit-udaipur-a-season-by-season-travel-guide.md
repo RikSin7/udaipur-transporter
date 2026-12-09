@@ -6,7 +6,7 @@ summary: Discover the best season to visit Udaipur, what to expect throughout
 publishDate: 2026-07-29T15:41:00.000+05:30
 author: Cabs In Udaipur
 category: Travel Tips
-relatedService: best-time-to-visit-udaipur
+relatedService: udaipur-full-day-local-sightseeing
 published: true
 featured: false
 ---

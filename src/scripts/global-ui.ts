@@ -53,12 +53,146 @@ function initGlobalUI() {
     });
   }
 
-  // 3. Web3Forms Dynamic Redirect Origin Setup
+  // 3. Web3Forms Dynamic Redirect Origin Setup & Resilient Submission Handler
   const redirectInputs = document.querySelectorAll('.web3-redirect');
   redirectInputs.forEach((el) => {
     if (el instanceof HTMLInputElement) {
       el.value = window.location.origin + "/thank-you/";
     }
+  });
+
+  const web3Forms = document.querySelectorAll(
+    'form[action="https://api.web3forms.com/submit"]',
+  );
+
+  const showFormFallback = (form: HTMLFormElement, message: string) => {
+    let alertBox = form.querySelector(".web3-error-banner") as HTMLElement | null;
+    if (!alertBox) {
+      alertBox = document.createElement("div");
+      alertBox.className =
+        "web3-error-banner rounded-xl border border-red-200 bg-red-50 p-4 text-xs sm:text-sm text-red-900 space-y-3";
+      alertBox.setAttribute("role", "alert");
+
+      const msgEl = document.createElement("p");
+      msgEl.className = "font-medium leading-relaxed";
+      msgEl.textContent = message;
+      alertBox.appendChild(msgEl);
+
+      const whatsappHref = form.dataset.whatsappUrl;
+      const callHref = form.dataset.callUrl;
+      if (whatsappHref || callHref) {
+        const actions = document.createElement("div");
+        actions.className = "flex flex-wrap gap-2";
+
+        if (whatsappHref) {
+          const wa = document.createElement("a");
+          wa.href = whatsappHref;
+          wa.target = "_blank";
+          wa.rel = "noopener noreferrer";
+          wa.className =
+            "inline-flex items-center justify-center rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold px-3.5 py-2 text-xs uppercase tracking-wider transition-colors";
+          wa.textContent = "Chat on WhatsApp";
+          actions.appendChild(wa);
+        }
+
+        if (callHref) {
+          const call = document.createElement("a");
+          call.href = callHref;
+          call.className =
+            "inline-flex items-center justify-center rounded-lg bg-brand-900 hover:bg-brand-800 text-white font-bold px-3.5 py-2 text-xs uppercase tracking-wider transition-colors";
+          call.textContent = "Call Now";
+          actions.appendChild(call);
+        }
+
+        alertBox.appendChild(actions);
+      }
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const submitContainer = submitBtn?.parentElement;
+      if (submitContainer && submitContainer.parentElement === form) {
+        form.insertBefore(alertBox, submitContainer);
+      } else if (submitBtn?.parentElement) {
+        submitBtn.parentElement.insertBefore(alertBox, submitBtn);
+      } else {
+        form.appendChild(alertBox);
+      }
+    } else {
+      const msgEl = alertBox.querySelector("p");
+      if (msgEl) msgEl.textContent = message;
+    }
+  };
+
+  web3Forms.forEach((formEl) => {
+    const form = formEl as HTMLFormElement;
+    if (form.dataset.submitInit === "true") return;
+    form.dataset.submitInit = "true";
+
+    form.addEventListener("input", () => {
+      form.querySelector(".web3-error-banner")?.remove();
+    });
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      form.querySelector(".web3-error-banner")?.remove();
+
+      const accessKeyInput = form.querySelector(
+        'input[name="access_key"]',
+      ) as HTMLInputElement | null;
+      if (!accessKeyInput?.value?.trim()) {
+        showFormFallback(
+          form,
+          "Online form delivery is temporarily unavailable. Please message us on WhatsApp or call directly for an instant quote.",
+        );
+        return;
+      }
+
+      const submitBtn = form.querySelector(
+        'button[type="submit"]',
+      ) as HTMLButtonElement | null;
+      const labelSpan = submitBtn?.querySelector("span");
+      const originalLabel = labelSpan?.textContent || submitBtn?.textContent || "Submit";
+
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.classList.add("opacity-75", "cursor-wait");
+        if (labelSpan) labelSpan.textContent = "Sending Request...";
+      }
+
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          body: new FormData(form),
+          headers: { Accept: "application/json" },
+        });
+        const result = await response.json().catch(() => null);
+
+        if (response.ok && result?.success !== false) {
+          const redirectInput = form.querySelector(
+            ".web3-redirect",
+          ) as HTMLInputElement | null;
+          const targetUrl =
+            redirectInput?.value || `${window.location.origin}/thank-you/`;
+          window.location.assign(targetUrl);
+          return;
+        }
+
+        showFormFallback(
+          form,
+          "We could not submit your form right now. Please tap WhatsApp or Call below to send your enquiry directly—we reply promptly.",
+        );
+      } catch {
+        showFormFallback(
+          form,
+          "Network error while sending your enquiry. Please tap WhatsApp or Call below so we can arrange your cab right away.",
+        );
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.classList.remove("opacity-75", "cursor-wait");
+          if (labelSpan) labelSpan.textContent = originalLabel;
+        }
+      }
+    });
   });
 }
 

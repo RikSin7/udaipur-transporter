@@ -18,3 +18,13 @@
   for = "/admin/*"
   [headers.values]
     X-Frame-Options = "SAMEORIGIN"
+
+[[redirects]]
+  from = "/enquiry"
+  to = "/contact/#enquiry-form-section"
+  status = 301
+
+[[redirects]]
+  from = "/enquiry/"
+  to = "/contact/#enquiry-form-section"
+  status = 301

@@ -9,11 +9,9 @@ gallery:
     isPrimary: false
   - url: "../../assets/images/services/river.jpg"
     isPrimary: false
-  - url: "../../assets/images/services/udaipur-transfer.jpg"
-    isPrimary: false
   - url: "../../assets/images/blog/blog-night.jpg"
     isPrimary: false
-  - url: "../../assets/images/services/udaipur-transfer.jpg"
+  - url: "../../assets/images/services/carwithdriver.jpg"
     isPrimary: false
 galleryBadge: "The Service, In Pictures"
 galleryTitle: "Udaipur Airport Transfer in pictures"

@@ -2,7 +2,6 @@
 import { getWhatsAppUrl, getCallUrl } from "../../utils/helpers";
 import { IconBrandWhatsapp, IconPhoneCall } from "@tabler/icons-astro";
 import { Image } from "astro:assets";
-import { cn } from "../../utils/cn";
 import { getEntry } from "astro:content";
 
 // Fetch site settings
@@ -45,7 +44,7 @@ const navLinks = [
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <div class="relative flex items-center justify-between h-20">
       {/* 1. Brand Identity */}
-      <a href="/" class="flex items-center gap-3 group focus:outline-none">
+      <a href="/" class="flex items-center gap-2.5 sm:gap-3 group focus:outline-none min-w-0">
         {
           site.logo && (
             <Image
@@ -53,13 +52,14 @@ const navLinks = [
               alt={site.companyName}
               width={site.logo.width}
               height={site.logo.height}
-              class="h-10 w-auto object-contain shrink-0"
+              loading="eager"
+              class="h-9 sm:h-10 w-auto object-contain shrink-0"
             />
           )
         }
-        <div class={cn("flex flex-col", site.logo && "hidden md:flex")}>
+        <div class="flex flex-col min-w-0">
           <span
-            class="font-serif text-md sm:text-xl font-bold tracking-tight text-brand-900 group-hover:text-accent-dark transition-colors"
+            class="font-serif text-base sm:text-xl font-bold tracking-tight leading-tight text-brand-900 group-hover:text-accent-dark transition-colors truncate"
           >
             {
               site.companyName === "Cabs In Udaipur" ? (
@@ -74,7 +74,7 @@ const navLinks = [
             }
           </span>
           <span
-            class="text-[9px] sm:text-[10px] text-accent-dark uppercase tracking-[0.2em] font-sans font-medium opacity-90"
+            class="hidden min-[380px]:block text-[9px] sm:text-[10px] text-accent-dark uppercase tracking-[0.16em] sm:tracking-[0.2em] font-sans font-medium opacity-90 truncate"
           >
             Private Taxi & Car Rental
           </span>

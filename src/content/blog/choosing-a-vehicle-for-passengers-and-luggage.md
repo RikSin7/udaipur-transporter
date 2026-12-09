@@ -6,7 +6,7 @@ summary: A practical guide to avoiding cramped legroom and overloaded car boots
 publishDate: 2026-07-21
 author: Cabs In Udaipur Fleet Team
 category: Vehicle Guide
-relatedService: tempo-traveller-and-group-transport
+relatedService: local-car-with-driver
 published: true
 featured: true
 ---
