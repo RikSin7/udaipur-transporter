@@ -351,7 +351,13 @@ const reviewCollection = defineCollection({
     service: z.string(), // e.g., "Airport Pickup & 2-Day Sightseeing"
     rating: z.coerce.number().int().min(1).max(5).default(5),
     date: z.union([z.string(), z.date()]).transform((val) => val instanceof Date ? val.toISOString().slice(0, 10) : val), // e.g., "October 2025"
-    comment: z.string(),
+    comment: z.string().transform((val) => {
+      let s = val.trim();
+      while (/^["'“‘]/.test(s) && /["'”’]$/.test(s)) {
+        s = s.slice(1, -1).trim();
+      }
+      return s;
+    }),
     verified: z.boolean().default(true),
     image: emptyToUndefined(image().optional()),
     featured: z.boolean().default(true),

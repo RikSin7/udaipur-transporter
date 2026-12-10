@@ -1,6 +1,6 @@
 backend:
   name: git-gateway
-  branch: dev
+  branch: main
 
 media_folder: "src/assets/images"
 public_folder: "../../assets/images"
@@ -76,7 +76,7 @@ collections:
             name: "whyChooseUsItems"
             widget: "list"
             allow_add: false
-            allow_delete: false
+            allow_remove: false
             min: 4
             max: 4
             fields:
@@ -186,7 +186,7 @@ collections:
             max: 4
             add_to_top: false
             allow_add: false
-            allow_delete: false
+            allow_remove: false
             fields:
               - { label: "Step Number", name: "stepNumber", widget: "string" }
               - { label: "Title", name: "title", widget: "string" }
@@ -369,7 +369,7 @@ collections:
             max: 4
             add_to_top: false
             allow_add: false
-            allow_delete: false
+            allow_remove: false
             fields:
               - label: "Icon"
                 name: "icon"
@@ -402,7 +402,7 @@ collections:
             max: 4
             add_to_top: false
             allow_add: false
-            allow_delete: false
+            allow_remove: false
             fields:
               - { label: "Value", name: "value", widget: "string" }
               - { label: "Label", name: "label", widget: "string" }
@@ -450,7 +450,7 @@ collections:
             name: "ecosystemCards"
             widget: "list"
             allow_add: false
-            allow_delete: false
+            allow_remove: false
             min: 3
             max: 3
             fields:
@@ -843,7 +843,7 @@ collections:
             max: 5
             add_to_top: false
             allow_add: false
-            allow_delete: false
+            allow_remove: false
             label_singular: "Category"
             fields:
               - {
@@ -1599,7 +1599,12 @@ collections:
           widget: "string",
           hint: "e.g., 'July 2026' or 'Last Friday'",
         }
-      - { label: "Comment", name: "comment", widget: "text" }
+      - {
+          label: "Comment",
+          name: "comment",
+          widget: "text",
+          hint: "Do not wrap the text in quotation marks — quotes are added automatically on the website.",
+        }
       - {
           label: "Image",
           name: "image",
