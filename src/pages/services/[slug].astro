@@ -55,14 +55,17 @@ const {
   faqs = [],
 } = entry.data;
 
-const hasPrimaryGalleryImage = gallery.some(
+let heroGallery = [...gallery];
+const primaryGalleryItem = heroGallery.find(
   (item: { isPrimary?: boolean }) => item?.isPrimary,
 );
+const hasPrimaryGalleryImage = Boolean(primaryGalleryItem);
 
-let heroGallery = [...gallery];
 if (gallery.length > 0 && image && !hasPrimaryGalleryImage) {
   heroGallery.unshift({ url: image, isPrimary: true });
 }
+const seoImage =
+  primaryGalleryItem?.url?.src || image?.src || heroGallery[0]?.url?.src;
 
 // 3. RENDER MARKDOWN BODY
 const { Content } = await render(entry);
@@ -102,7 +105,7 @@ const reassurances = [
 <BaseLayout
   title={`${title} | ${site.companyName}`}
   description={summary}
-  image={image?.src}
+  image={seoImage}
 >
   {/* 1. GALLERY HERO */}
   {

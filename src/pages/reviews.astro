@@ -33,6 +33,12 @@ const averageRating =
 const hubEntry = await getEntry("reviews_hub", "reviews_hub");
 if (!hubEntry) throw new Error("Missing reviews_hub.md file");
 const hubData = hubEntry.data;
+const scorecardBadgeText =
+  hubData?.verifiedTripsText ||
+  (totalReviews > 0
+    ? `${totalReviews} Verified ${totalReviews === 1 ? "Review" : "Reviews"}`
+    : "Verified Reviews");
+const scorecardPoints = hubData?.scorecardPoints || [];
 ---
 
 <BaseLayout
@@ -62,7 +68,10 @@ const hubData = hubEntry.data;
             class="bg-surface-card text-brand-900 rounded-2xl p-6 sm:p-8 shadow-premium border border-brand-100"
           >
             <div
-              class="flex items-center justify-between border-b border-brand-100 pb-6 mb-6"
+              class:list={[
+                "flex items-center justify-between",
+                scorecardPoints.length > 0 && "border-b border-brand-100 pb-6 mb-6",
+              ]}
             >
               <div>
                 <span
@@ -90,39 +99,27 @@ const hubData = hubEntry.data;
                   class="text-xs font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200 px-2.5 py-1 rounded-md inline-flex items-center gap-1"
                 >
                   <IconShieldCheck size={14} stroke={2} />
-                  <span>{totalReviews}+ Verified Trips</span>
+                  <span>{scorecardBadgeText}</span>
                 </span>
               </div>
             </div>
 
-            <div class="space-y-2.5 text-xs sm:text-sm text-typography-muted">
-              <div class="flex items-center gap-2.5">
-                <IconCheck
-                  size={16}
-                  stroke={2.5}
-                  class="text-emerald-600 shrink-0"
-                />
-                <span>Zero hidden toll or driver allowance surprises</span>
-              </div>
-              <div class="flex items-center gap-2.5">
-                <IconCheck
-                  size={16}
-                  stroke={2.5}
-                  class="text-emerald-600 shrink-0"
-                />
-                <span
-                  >Experienced drivers familiar with old city navigation</span
-                >
-              </div>
-              <div class="flex items-center gap-2.5">
-                <IconCheck
-                  size={16}
-                  stroke={2.5}
-                  class="text-emerald-600 shrink-0"
-                />
-                <span>Direct coordination via WhatsApp and phone</span>
-              </div>
-            </div>
+            {
+              scorecardPoints.length > 0 && (
+                <div class="space-y-2.5 text-xs sm:text-sm text-typography-muted">
+                  {scorecardPoints.map((point) => (
+                    <div class="flex items-center gap-2.5">
+                      <IconCheck
+                        size={16}
+                        stroke={2.5}
+                        class="text-emerald-600 shrink-0"
+                      />
+                      <span>{point}</span>
+                    </div>
+                  ))}
+                </div>
+              )
+            }
           </div>
         </div>
       </div>

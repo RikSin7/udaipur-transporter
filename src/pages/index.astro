@@ -36,10 +36,13 @@ const whatsappUrl = getWhatsAppUrl(site.whatsapp);
 ---
 
 <BaseLayout
-  title={site.seoDefaultTitle ||
+  title={homeData.seoTitle ||
+    site.seoDefaultTitle ||
     `${site.companyName} | Private Taxi & Car Rental in Udaipur`}
-  description={site.seoDefaultDesc ||
+  description={homeData.seoDesc ||
+    site.seoDefaultDesc ||
     "Straightforward Private cabs, transfers & tours across Udaipur."}
+  image={homeData.heroImage?.src}
 >
   <Hero whatsappUrl={whatsappUrl} />
 

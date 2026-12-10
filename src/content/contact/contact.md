@@ -9,7 +9,6 @@ directChannelsDesc: "Choose your preferred method of communication. For immediat
 heroImage: "../../assets/images/contact/contact-us.jpg"
 phoneCard:
   label: "Call Us Directly"
-  title: "+91 9928451997"
   desc: "Speak directly with our Udaipur dispatch team for immediate cab bookings and urgent route inquiries."
   badgeText: "Available for Immediate Assistance"
 whatsappCard:

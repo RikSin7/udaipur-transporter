@@ -42,7 +42,9 @@ const readingTime = Math.max(1, Math.ceil(wordCount / 200));
 const allServices = await getCollection("services");
 const matchingService = relatedService
   ? allServices.find(
-      (s) => s.id === relatedService || s.data.title === relatedService,
+      (s) =>
+        s.data.published &&
+        (s.id === relatedService || s.data.title === relatedService),
     )
   : null;
 

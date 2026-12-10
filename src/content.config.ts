@@ -12,6 +12,8 @@ const optionalSeoDesc = () =>
   emptyToUndefined(z.string().max(160, "Keep SEO description under 160 characters").optional());
 const stringArray = () =>
   z.preprocess((v) => (v === null || v === undefined ? [] : v), z.array(z.string())).default([]);
+const arrayWithDefault = <T extends z.ZodTypeAny>(itemSchema: T, fallback: z.infer<T>[] = []) =>
+  z.preprocess((v) => (v === null || v === undefined ? fallback : v), z.array(itemSchema)).default(fallback);
 const sortOrderField = () =>
   z.preprocess(
     (v) => (v === "" || v === null || v === undefined ? 10 : v),
@@ -201,17 +203,17 @@ const aboutCollection = defineCollection({
     // 1. How We Work Section
     howWeWorkBadge: z.string().default("Operational Standards"),
     howWeWorkHeading: z.string().default("How we work"),
-    howWeWork: z.array(z.object({
+    howWeWork: arrayWithDefault(z.object({
       icon: z.string(), // e.g., "IconFileCheck", "IconCar", "IconPhoneCall", "IconShieldCheck"
       title: z.string(),
       desc: z.string(),
     })),
 
     // 2. Stats Banner Section
-    stats: z.array(z.object({
+    stats: arrayWithDefault(z.object({
       value: z.union([z.string(), z.number()]).transform(val => String(val)), // e.g., "Udaipur", "6+", "5", "Direct"
       label: z.string(), // e.g., "Home base & primary service area"
-    })).default([
+    }), [
       { value: "Udaipur", label: "Primary home base & central regional operating area" },
       { value: "6+", label: "Approved private transport service categories offered" },
       { value: "5", label: "Diverse vehicle categories ranging from sedan to coach" },
@@ -222,19 +224,19 @@ const aboutCollection = defineCollection({
     coverageBadge: z.string(),
     coverageHeading: z.string().default("Where we operate"),
     coverageSubtitle: z.string(),
-    coverageLocations: z.array(z.string()),
+    coverageLocations: stringArray(),
 
     // 4. Explore Our Transport Ecosystem
     ecosystemBadge: z.string().default("Next Steps & Resources"),
     ecosystemHeading: z.string().default("Explore Our Transport Ecosystem"),
     ecosystemDescription: z.string().default("Verify our customer feedback, review available transport packages, or reach out directly to plan your Udaipur itinerary."),
-    ecosystemCards: z.array(z.object({
+    ecosystemCards: arrayWithDefault(z.object({
       icon: z.string(),
       title: z.string(),
       desc: z.string(),
       link: z.string(),
       linkText: z.string(),
-    })).default([
+    }), [
       {
         icon: "IconCar",
         title: "Transport Catalogue",
@@ -274,14 +276,13 @@ const contactCollection = defineCollection({
     directChannelsDesc: z.string(),
     phoneCard: z
       .object({
-        label: z.string(),
-        title: z.string(),
-        desc: z.string(),
-        badgeText: z.string(),
+        label: z.string().default("Call Us Directly"),
+        title: optionalString(),
+        desc: z.string().default("Speak directly with our Udaipur dispatch team for immediate cab bookings and urgent route inquiries."),
+        badgeText: z.string().default("Available for Immediate Assistance"),
       })
       .default({
         label: "Call Us Directly",
-        title: "+91 9928451997",
         desc: "Speak directly with our Udaipur dispatch team for immediate cab bookings and urgent route inquiries.",
         badgeText: "Available for Immediate Assistance",
       }),
@@ -362,6 +363,10 @@ const reviewCollection = defineCollection({
 const homeCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/home" }),
   schema: ({ image }) => z.object({
+    // 0. SEO Overrides (Optional)
+    seoTitle: optionalString(),
+    seoDesc: optionalSeoDesc(),
+
     // 1. Hero Section
     heroImage: emptyToUndefined(image().optional()),
     heroBadge: z.string().default("Private transport from Udaipur"),
@@ -397,19 +402,19 @@ const homeCollection = defineCollection({
     // 5. Booking Process Section
     bookingBadge: z.string().default("How to reach us"),
     bookingHeading: z.string().default("Three easy ways to enquire"),
-    contactMethods: z.array(z.object({
+    contactMethods: arrayWithDefault(z.object({
       icon: z.string(),
       title: z.string(),
       desc: z.string(),
       ctaText: z.string(),
       ctaLink: z.string(),
-    })).optional().default([]),
+    })),
     workflowHeading: z.string().default("What happens after you send a request"),
-    workflowSteps: z.array(z.object({
+    workflowSteps: arrayWithDefault(z.object({
       stepNumber: z.union([z.string(), z.number()]).transform(val => String(val)),
       title: z.string(),
       desc: z.string(),
-    })).optional().default([]),
+    })),
 
     // 6. Customer Reviews Section Header
     reviewsSection: z.object({
@@ -464,12 +469,12 @@ const servicesHubCollection = defineCollection({
   schema: ({ image }) => z.object({
     heroImage: emptyToUndefined(image().optional()),
     seoTitle: z.string(),
-    seoDesc: z.string(),
+    seoDesc: z.string().max(160, "Keep SEO description under 160 characters"),
     badge: z.string(),
     title: z.string(),
     description: z.string(),
     disclaimerText: z.string(),
-    categories: z.array(z.object({
+    categories: arrayWithDefault(z.object({
       name: z.string(),
       subtitle: z.string(),
       icon: z.string().default("IconCar"),
@@ -482,7 +487,7 @@ const vehiclesHubCollection = defineCollection({
   schema: ({ image }) => z.object({
     heroImage: emptyToUndefined(image().optional()),
     seoTitle: z.string(),
-    seoDesc: z.string(),
+    seoDesc: z.string().max(160, "Keep SEO description under 160 characters"),
     badge: z.string(),
     title: z.string(),
     description: z.string(),
@@ -496,10 +501,12 @@ const reviewsHubCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/reviews_hub" }),
   schema: z.object({
     seoTitle: z.string(),
-    seoDesc: z.string(),
+    seoDesc: z.string().max(160, "Keep SEO description under 160 characters"),
     badge: z.string(),
     title: z.string(),
     description: z.string(),
+    verifiedTripsText: optionalString(),
+    scorecardPoints: stringArray(),
   }),
 });
 
@@ -508,7 +515,7 @@ const blogHubCollection = defineCollection({
   schema: ({ image }) => z.object({
     heroImage: emptyToUndefined(image().optional()),
     seoTitle: z.string(),
-    seoDesc: z.string(),
+    seoDesc: z.string().max(160, "Keep SEO description under 160 characters"),
     badge: z.string(),
     title: z.string(),
     description: z.string(),
@@ -527,7 +534,7 @@ const faqsHubCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/faqs_hub" }),
   schema: z.object({
     seoTitle: z.string(),
-    seoDesc: z.string(),
+    seoDesc: z.string().max(160, "Keep SEO description under 160 characters"),
     badge: z.string(),
     title: z.string(),
     description: z.string(),
@@ -538,7 +545,7 @@ const thankYouCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/thank_you" }),
   schema: z.object({
     seoTitle: z.string(),
-    seoDesc: z.string(),
+    seoDesc: z.string().max(160, "Keep SEO description under 160 characters"),
     title: z.string(),
     message: z.string(),
     buttonText: z.string(),

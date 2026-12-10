@@ -17,6 +17,21 @@ collections:
         file: "src/content/home/home.md"
         fields:
           - {
+              label: "SEO Title (Optional)",
+              name: "seoTitle",
+              widget: "string",
+              required: false,
+              hint: "Optional. Leave blank to use the Default SEO Title from Site Settings.",
+            }
+          - {
+              label: "SEO Description (Optional)",
+              name: "seoDesc",
+              widget: "text",
+              required: false,
+              pattern: ["^[\\s\\S]{0,160}$", "Maximum 160 characters allowed"],
+              hint: "Optional (max 160 characters). Leave blank to use Site Settings Default SEO Description.",
+            }
+          - {
               label: "Hero Image",
               name: "heroImage",
               widget: "image",
@@ -664,10 +679,11 @@ collections:
             fields:
               - { label: "Label", name: "label", widget: "string" }
               - {
-                  label: "Title",
+                  label: "Custom Card Title (Optional)",
                   name: "title",
                   widget: "string",
-                  hint: "Tip: If exhibiting a phone number here, ensure it matches your phone number in Site Settings (site.md).",
+                  required: false,
+                  hint: "Leave blank to automatically display your Phone Number from Site Settings.",
                 }
               - { label: "Description", name: "desc", widget: "text" }
               - { label: "Badge Text", name: "badgeText", widget: "string" }
@@ -925,6 +941,20 @@ collections:
           - { label: "Hero Badge", name: "badge", widget: "string" }
           - { label: "Hero Title", name: "title", widget: "string" }
           - { label: "Hero Description", name: "description", widget: "text" }
+          - {
+              label: "Scorecard Verified Trips Badge (Optional)",
+              name: "verifiedTripsText",
+              widget: "string",
+              required: false,
+              hint: "Optional text like '500+ Verified Trips'. Leave blank to auto-show published review count.",
+            }
+          - {
+              label: "Scorecard Highlights",
+              name: "scorecardPoints",
+              widget: "list",
+              required: false,
+              hint: "Short bullet points shown inside the Rating Scorecard box.",
+            }
 
       - name: "blog_hub"
         label: "Blog Index Page (/blog)"

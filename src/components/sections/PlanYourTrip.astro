@@ -26,29 +26,33 @@ if (!homeEntry) throw new Error("Missing home.md");
 const homeData = homeEntry.data;
 ---
 
-<section class="py-12 bg-surface relative">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    {/* Section Header */}
-    <SectionHeader
-      subheading={homeData.blogSection.badge}
-      heading={homeData.blogSection.heading}
-      description={homeData.blogSection.description}
-      viewAllHref="/blog/"
-      viewAllText="View All Transport Guides"
-    />
+{
+  displayArticles.length > 0 && (
+    <section class="py-12 bg-surface relative">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Section Header */}
+        <SectionHeader
+          subheading={homeData.blogSection.badge}
+          heading={homeData.blogSection.heading}
+          description={homeData.blogSection.description}
+          viewAllHref="/blog/"
+          viewAllText="View All Transport Guides"
+        />
 
-    {/* 2. FEATURED BLOG CARDS GRID */}
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10 sm:mb-0">
-      {displayArticles.map((article) => <BlogCard article={article} />)}
-    </div>
+        {/* 2. FEATURED BLOG CARDS GRID */}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-10 sm:mb-0">
+          {displayArticles.map((article) => <BlogCard article={article} />)}
+        </div>
 
-    {/* 3. MOBILE NAVIGATION CTA */}
-    <div class="text-center sm:hidden mt-8">
-      <ViewAllButton
-        href="/blog/"
-        text="View All Transport Guides"
-        variant="mobile"
-      />
-    </div>
-  </div>
-</section>
+        {/* 3. MOBILE NAVIGATION CTA */}
+        <div class="text-center sm:hidden mt-8">
+          <ViewAllButton
+            href="/blog/"
+            text="View All Transport Guides"
+            variant="mobile"
+          />
+        </div>
+      </div>
+    </section>
+  )
+}

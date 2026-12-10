@@ -43,11 +43,15 @@ Your website connects customers to you through three direct channels:
 
 Inside **Cabs In Udaipur Admin**, everything is organized into clean sections on the left sidebar:
 
+* **Pages & Settings $\rightarrow$ Home Page:**
+  * **Hero Image** & **Pre-Footer CTA Banner** photo/text (including a toggle to show or hide the pre-footer banner).
+  * Optional **SEO Title & Description** overrides *(leave blank to use Site Settings defaults)*.
 * **Pages & Settings $\rightarrow$ Site Settings:**
-  * Phone number, WhatsApp number *(enter digits with country code, e.g. `919928451997`)*, business email, and office address.
-  * Social media & Google Maps links *(leave blank if you don't have a profile yet—blank icons automatically stay hidden)*.
+  * Phone number *(automatically synced across the header, footer, WhatsApp links, and Contact page)*, WhatsApp number *(enter digits with country code, e.g. `919928451997`)*, business email, and office address.
+  * Social media & Google Maps links *(leave blank if you don't have a profile yet—blank icons/buttons automatically stay hidden)*.
   * Top Announcement Bar *(toggle on/off for seasonal offers or important notices)*.
   * Web3Forms Access Key *(already configured—only change if you switch your enquiry email later)*.
+* **Archive & System Pages $\rightarrow$ Reviews Page:** Update page SEO, the verified trips badge text, and the bullet points inside the Rating Scorecard box.
 * **Services:** Update service titles, starting fares, inclusions/exclusions, FAQs, and photo galleries. *(Use the **Outstation Travel** and **Group and Event Travel** categories whenever you want to add new outstation or wedding packages!)*
 * **Vehicles:** Add or edit cars (e.g., Innova Crysta, Ertiga, Tempo Traveller), seat counts, luggage capacity, amenities, and photos.
 * **Customer Reviews:** Add real passenger testimonials, ratings, and trip names. *(Set **Featured on Home** to show them on the homepage.)*
@@ -62,9 +66,10 @@ Every time you click **Publish**, the hosting server rebuilds your website so it
 * The free hosting tier includes **300 monthly credits** (each Publish uses 15 credits).
 * **Best practice:** Make all your text/price/photo changes in one sitting before clicking **Publish**, rather than clicking Publish 15 times in a month for small word tweaks.
 
-### B. Compress Photos Before Uploading
+### B. Compress Photos Before Uploading — & Never Delete Used Photos Directly
 * Always keep uploaded photos **under 200 KB** (around `1200px–1600px` wide).
 * Heavy 5 MB camera/phone photos slow down loading for travelers on mobile networks and use extra bandwidth credits.
+* **Important — Do NOT delete or rename an active photo inside the Media tab while a page, service, vehicle, or blog post still uses it:** Doing so will cause the website's safety check to pause the Publish build until the broken image link is replaced. To swap a photo safely, open the Service / Vehicle / Page first, **choose the replacement photo**, click **Publish**, and only delete unused old photos afterward.
 
 ### C. Required Fields & Safe Updates
 * The website checks required fields (such as valid emails, titles, and numbers) before going live.

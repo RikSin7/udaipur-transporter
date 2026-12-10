@@ -14,7 +14,9 @@ if (!homeEntry) throw new Error("Missing home.md");
 const homeData = homeEntry.data;
 ---
 
-<section class="py-12 bg-surface-alt/50 relative">
+{
+  publishedFaqs.length > 0 && (
+    <section class="py-12 bg-surface-alt/50 relative">
   <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
     {/* Section Header */}
     <SectionHeader
@@ -89,7 +91,9 @@ const homeData = homeEntry.data;
         </a>
       </div>
     </div>
-  </div>
-</section>
+      </div>
+    </section>
+  )
+}
 
 {/* Interactive Single-Open Controller Engine now handled by global-ui.ts */}
