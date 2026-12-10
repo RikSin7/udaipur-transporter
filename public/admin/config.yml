@@ -76,6 +76,7 @@ collections:
             name: "whyChooseUsItems"
             widget: "list"
             allow_add: false
+            allow_delete: false
             min: 4
             max: 4
             fields:
@@ -425,6 +426,7 @@ collections:
               label: "Coverage Locations",
               name: "coverageLocations",
               widget: "list",
+              hint: "Separate each location with a comma (e.g., Udaipur Airport, City Palace, Kumbhalgarh). Do not use commas inside a single location.",
             }
           - {
               label: "Ecosystem Badge",
@@ -448,6 +450,7 @@ collections:
             name: "ecosystemCards"
             widget: "list"
             allow_add: false
+            allow_delete: false
             min: 3
             max: 3
             fields:
@@ -953,7 +956,7 @@ collections:
               name: "scorecardPoints",
               widget: "list",
               required: false,
-              hint: "Short bullet points shown inside the Rating Scorecard box.",
+              hint: "Separate each bullet point with a comma (e.g., Clear upfront tariff, Clean AC vehicles). Do not use commas inside a single point.",
             }
 
       - name: "blog_hub"
@@ -1318,7 +1321,7 @@ collections:
           name: "whoIsThisFor",
           widget: "list",
           required: false,
-          hint: "Add short tags like 'Families & couples' or 'Solo travellers'",
+          hint: "Separate each pill with a comma (e.g., Families & couples, Solo travellers). Do not use commas inside a single pill.",
         }
 
       # 2. What's Covered (2x2 Grid)
@@ -1405,14 +1408,14 @@ collections:
               name: "inclusions",
               widget: "list",
               required: false,
-              hint: "e.g., Toll taxes, Parking fees",
+              hint: "Separate each item with a comma (e.g., Toll taxes, Parking fees). Do not use commas inside a single item.",
             }
           - {
               label: "Exclusions",
               name: "exclusions",
               widget: "list",
               required: false,
-              hint: "e.g., Monument entry fees",
+              hint: "Separate each item with a comma (e.g., Monument entry fees, Driver night allowance). Do not use commas inside a single item.",
             }
           - {
               label: "Booking Disclaimer / Notice",
@@ -1491,7 +1494,7 @@ collections:
           name: "amenities",
           widget: "list",
           required: false,
-          hint: "Add feature badges like 'Air Conditioned', 'Pushback Seats', 'Music System', 'Carrier'",
+          hint: "Separate each badge with a comma (e.g., Air Conditioned, Pushback Seats, Music System). Do not use commas inside a single badge.",
         }
       - {
           label: "Summary",

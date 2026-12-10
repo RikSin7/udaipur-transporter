@@ -92,6 +92,10 @@ if (!site) throw new Error("Missing settings/site.md");
 const callUrl = getCallUrl(site.phone);
 const whatsappUrl = getWhatsAppUrl(site.whatsapp, title);
 const hasPrice = Boolean(pricing?.amount);
+const hasInclusionsOrExclusions = Boolean(
+  (pricing?.inclusions && pricing.inclusions.length > 0) ||
+    (pricing?.exclusions && pricing.exclusions.length > 0),
+);
 const priceLabel = pricing?.shortLabel || "Ask for Price";
 
 // Reassurance Bullets for Sidebar
@@ -186,12 +190,12 @@ const reassurances = [
           }
 
           {
-            pricing && hasPrice && (
+            pricing && (hasPrice || hasInclusionsOrExclusions) && (
               <div class="bg-surface-card border border-brand-100 rounded-2xl p-6 sm:p-8 shadow-sm">
                 <div class="flex flex-wrap items-baseline justify-between gap-4 border-b border-brand-100 pb-6 mb-6">
                   <div>
                     <h2 class="font-serif text-2xl font-bold text-brand-900">
-                      Price
+                      {hasPrice ? "Price" : "Tariff & Inclusions"}
                     </h2>
                     {(pricing.unit || pricing.lastUpdated) && (
                       <p class="text-xs text-typography-muted mt-0.5">
@@ -204,11 +208,11 @@ const reassurances = [
                   </div>
                   <div class="text-right">
                     <span class="font-serif text-3xl sm:text-4xl font-bold text-brand-900 block">
-                      {pricing.amount}
+                      {hasPrice ? pricing.amount : "Custom Quote"}
                     </span>
-                    {pricing.shortLabel && (
+                    {(hasPrice ? pricing.shortLabel : priceLabel) && (
                       <span class="text-xs text-typography-muted">
-                        {pricing.shortLabel}
+                        {hasPrice ? pricing.shortLabel : priceLabel}
                       </span>
                     )}
                   </div>
