@@ -1,19 +1,11 @@
 ---
 # 1. Hero Section
+heroImage: "../../assets/images/udaipur-transfer-1-.jpg"
 heroBadge: "Private transport from Udaipur"
 heroTitle: "Private cabs, transfers & tours across Udaipur."
 heroSubtitle: "Choose a service, pick a suitable vehicle, and reach us directly by form, WhatsApp or call. We reply to arrange your trip."
 heroCtaText: "Request Travel Quote"
 heroWhatsappText: "WhatsApp Us"
-heroFeatures:
-  - icon: "IconCar"
-    text: "Private cabs, SUVs & tempo travellers"
-  - icon: "IconMapPin"
-    text: "Local Udaipur operator, direct contact"
-  - icon: "IconPhoneCall"
-    text: "WhatsApp & Call support"
-  - icon: "IconShieldCheck"
-    text: "Clear service info before you decide"
 
 # 2. Why Choose Us Section
 whyChooseUsBadge: "Our Promise"
@@ -104,4 +96,14 @@ faqSection:
 enquiryBadge: "Direct Local Booking"
 enquiryTitle: "Request Your Transport Quote"
 enquiryDesc: "Share your itinerary details below. Our Udaipur team will review your route and contact you directly with an owner-approved rate and vehicle availability."
+
+# 10. Pre-Footer CTA Banner
+preFooterCta:
+  enabled: true
+  badge: "Direct Local Dispatch · Udaipur"
+  heading: "Planning your Udaipur trip?"
+  description: "Speak directly with our local team for airport pickups, city sightseeing, or custom Rajasthan routes."
+  whatsappText: "Chat on WhatsApp"
+  callPrefix: "Call"
+  image: "../../assets/images/blog/blog-night.jpg"
 ---

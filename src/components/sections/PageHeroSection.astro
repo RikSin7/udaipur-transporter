@@ -30,24 +30,25 @@ const {
 >
   {
     heroImage && (
-      <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-        <div class="absolute inset-y-0 right-0 w-full sm:w-4/5 lg:w-3/4 h-full">
-          <Image
-            src={heroImage}
-            alt={heading}
-            width={1440}
-            format="webp"
-            quality={82}
-            class="w-full h-full object-cover object-[75%_center] sm:object-center opacity-80"
-            loading="eager"
-          />
-          <div class="absolute inset-0 bg-linear-to-r from-brand-950 via-brand-950/60 sm:via-40% via-60% to-transparent" />
-        </div>
+      <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none">
+        <Image
+          src={heroImage}
+          alt={heading}
+          width={1440}
+          format="webp"
+          quality={85}
+          class="w-full h-full object-cover object-center contrast-[1.05] saturate-[1.06]"
+          loading="eager"
+          fetchpriority="high"
+        />
+        {/* Neutral obsidian scrim for crisp readability without green wash */}
+        <div class="absolute inset-0 bg-linear-to-r from-[#0C1414]/88 via-[#0C1414]/62 sm:via-[#0C1414]/48 sm:via-48% to-[#0C1414]/20" />
+        <div class="absolute inset-0 bg-linear-to-t from-black/45 via-transparent via-40% to-black/25" />
       </div>
     )
   }
 
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 drop-shadow-[0_1px_8px_rgba(0,0,0,0.35)]">
     <HeroHeader
       subheading={subheading}
       heading={heading}

@@ -13,7 +13,7 @@ amenities:
     "Comfortable Bucket Seats",
   ]
 imageNote: "Actual Vehicle"
-image: "../../assets/images/vehicles/thar.jpg"
+image: "../../assets/images/vehicles/Thar.webp"
 sortOrder: 2
 published: true
 summary: "The ultimate adventure SUV for exploring Udaipur's scenic lakes, Sajjangarh Monsoon Palace heights, and rugged Aravalli hill trails with style and unmatched power."

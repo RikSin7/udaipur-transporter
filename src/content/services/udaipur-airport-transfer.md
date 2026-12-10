@@ -3,7 +3,7 @@ title: Udaipur Airport Transfer
 category: Transfers
 summary: Reliable, flight-aware airport pickup and drop service from Maharana
   Pratap (Dabok) Airport to your hotel in Udaipur city.
-image: ../../assets/images/services/airport.jpg
+image: ../../assets/images/services/udaipur-airport-transfer.webp
 gallery:
   - url: "../../assets/images/services/udaipur-transfer.jpg"
     isPrimary: false

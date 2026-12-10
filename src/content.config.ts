@@ -361,17 +361,14 @@ const reviewCollection = defineCollection({
 
 const homeCollection = defineCollection({
   loader: glob({ pattern: '**/[^_]*.{md,mdx}', base: "./src/content/home" }),
-  schema: z.object({
+  schema: ({ image }) => z.object({
     // 1. Hero Section
+    heroImage: emptyToUndefined(image().optional()),
     heroBadge: z.string().default("Private transport from Udaipur"),
     heroTitle: z.string(),
     heroSubtitle: z.string(),
     heroCtaText: z.string().default("Request Travel Quote"),
     heroWhatsappText: z.string().default("WhatsApp Us"),
-    heroFeatures: z.array(z.object({
-      icon: z.string(),
-      text: z.string(),
-    })).optional().default([]),
 
     // 2. Why Choose Us Section
     whyChooseUsBadge: z.string().default("Our Promise"),
@@ -439,6 +436,26 @@ const homeCollection = defineCollection({
     enquiryBadge: z.string().default("Direct Local Booking"),
     enquiryTitle: z.string().default("Request Your Transport Quote"),
     enquiryDesc: z.string().default("Share your itinerary details below. Our Udaipur team will review your route and contact you directly with an owner-approved rate and vehicle availability."),
+
+    // 10. Pre-Footer CTA Banner
+    preFooterCta: emptyToUndefined(
+      z.object({
+        enabled: z.boolean().default(true),
+        badge: emptyToUndefined(z.string().default("Direct Local Dispatch · Udaipur")),
+        heading: emptyToUndefined(z.string().default("Planning your Udaipur trip?")),
+        description: emptyToUndefined(z.string().default("Speak directly with our local team for airport pickups, city sightseeing, or custom Rajasthan routes.")),
+        whatsappText: emptyToUndefined(z.string().default("Chat on WhatsApp")),
+        callPrefix: emptyToUndefined(z.string().default("Call")),
+        image: emptyToUndefined(image().optional()),
+      }).default({
+        enabled: true,
+        badge: "Direct Local Dispatch · Udaipur",
+        heading: "Planning your Udaipur trip?",
+        description: "Speak directly with our local team for airport pickups, city sightseeing, or custom Rajasthan routes.",
+        whatsappText: "Chat on WhatsApp",
+        callPrefix: "Call",
+      }),
+    ),
   }),
 });
 

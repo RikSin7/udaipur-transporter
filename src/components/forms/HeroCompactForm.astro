@@ -37,17 +37,17 @@ const inputBaseClasses =
   "w-full min-w-0 max-w-full block box-border px-3.5 py-3 rounded-xl border border-brand-100 focus:ring-2 focus:ring-[var(--color-cta,#AD5C1F)] focus:border-[var(--color-cta,#AD5C1F)] outline-none text-sm bg-surface transition-all font-medium text-brand-900";
 ---
 
-<div class="bg-surface-card border border-brand-100/80 rounded-2xl p-6 sm:p-7 shadow-2xl text-brand-900 relative z-10 w-full">
+<div class="bg-surface-card lg:bg-white/98 lg:backdrop-blur-md border border-border/80 lg:border-white/25 rounded-2xl p-6 sm:p-7 shadow-md lg:shadow-[0_24px_60px_rgba(0,0,0,0.45)] text-brand-900 relative z-10 w-full">
   {/* Form Header */}
   <div class="border-b border-brand-100 pb-4 mb-5">
     <span class="text-[11px] font-bold uppercase tracking-widest text-cta block mb-1">
-      Instant Booking Estimate
+      Direct Udaipur Dispatch
     </span>
     <h3 class="font-serif text-2xl font-bold text-brand-900 tracking-tight leading-snug">
       Quick Travel Enquiry
     </h3>
     <p class="text-xs text-typography-muted mt-1 leading-relaxed">
-      Provide your primary itinerary details to calculate exact tariff rates.
+      Share your route and travel date — we reply promptly with vehicle options and fare.
     </p>
   </div>
 
@@ -107,7 +107,7 @@ const inputBaseClasses =
           maxlength="60"
           autocomplete="name"
           autocapitalize="words"
-          placeholder="Riya Sharma"
+          placeholder="Your full name"
           class={cn(
             inputBaseClasses,
             "placeholder:text-typography-muted font-normal",
@@ -210,7 +210,7 @@ const inputBaseClasses =
           minlength="2"
           maxlength="100"
           autocomplete="off"
-          placeholder="Airport"
+          placeholder="e.g. Udaipur Airport (UDR)"
           class={cn(
             inputBaseClasses,
             "placeholder:text-typography-muted font-normal",
@@ -234,7 +234,7 @@ const inputBaseClasses =
           minlength="2"
           maxlength="100"
           autocomplete="off"
-          placeholder="Hotel"
+          placeholder="e.g. Lake Pichola / Hotel"
           class={cn(
             inputBaseClasses,
             "placeholder:text-typography-muted font-normal",

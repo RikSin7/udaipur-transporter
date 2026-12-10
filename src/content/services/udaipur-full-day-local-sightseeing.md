@@ -3,7 +3,7 @@ title: Udaipur Full-Day Local Sightseeing
 category: Local Travel
 summary: Explore the City of Lakes at your own pace with a dedicated private car
   and local driver for a flexible 8-hour, 80km sightseeing tour.
-image: ../../assets/images/udaipur-transfer-1-.jpg
+image: ../../assets/images/services/udaipur-sightseeing.jpeg
 heroBadge: Local Travel
 heroTitle: Udaipur Full-Day Sightseeing
 heroDescription: Explore the City of Lakes at your own pace with a dedicated

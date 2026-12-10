@@ -12,6 +12,7 @@ amenities:
     "PA Sound System",
     "Curtains for Privacy",
   ]
+image: "../../assets/images/vehicles/12-seater-tempo-traveller-rental.jpeg"
 sortOrder: 3
 published: true
 summary: "The definitive choice for joint families, wedding guest movement, and corporate sightseeing groups requiring ample legroom and heavy luggage capacity."

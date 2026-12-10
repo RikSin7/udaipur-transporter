@@ -1,0 +1,97 @@
+---
+import { Image } from "astro:assets";
+import { IconBrandWhatsapp, IconPhoneCall } from "@tabler/icons-astro";
+import { getEntry } from "astro:content";
+import fallbackLakeImage from "../../assets/images/blog/blog-night.jpg";
+import { getCallUrl, getWhatsAppUrl } from "../../utils/helpers";
+
+const settingsEntry = await getEntry("settings", "site");
+if (!settingsEntry) throw new Error("Missing site.md");
+const site = settingsEntry.data;
+
+const homeEntry = await getEntry("home", "home");
+if (!homeEntry) throw new Error("Missing home.md");
+const cta = homeEntry.data.preFooterCta;
+
+const isEnabled = cta?.enabled !== false;
+const bannerImage = cta?.image ?? fallbackLakeImage;
+const badge = cta?.badge || "Direct Local Dispatch · Udaipur";
+const heading = cta?.heading || "Planning your Udaipur trip?";
+const description =
+  cta?.description ||
+  "Speak directly with our local team for airport pickups, city sightseeing, or custom Rajasthan routes.";
+const whatsappText = cta?.whatsappText || "Chat on WhatsApp";
+const callPrefix = cta?.callPrefix || "Call";
+
+const whatsappUrl = getWhatsAppUrl(site.whatsapp);
+const callUrl = getCallUrl(site.phone);
+---
+
+{
+  isEnabled && (
+    <section class="bg-surface pt-2 pb-12 sm:pt-4 sm:pb-16">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="relative bg-brand-950 text-white rounded-2xl overflow-hidden shadow-lg">
+          {/* Dusk Lake Pichola Backdrop */}
+          <div class="absolute inset-0 z-0 pointer-events-none select-none">
+            <Image
+              src={bannerImage}
+              alt={heading}
+              width={1600}
+              format="webp"
+              quality={85}
+              loading="lazy"
+              class="w-full h-full object-cover object-[center_58%]"
+            />
+            {/* Neutral scrim for crisp text contrast without muddying warm palace lights */}
+            <div
+              class="absolute inset-0 bg-linear-to-r from-black/80 via-black/45 to-black/55"
+            />
+          </div>
+
+          <div class="relative z-10 px-6 py-12 sm:px-10 sm:py-14 lg:px-14 lg:py-16">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-8">
+              <div class="max-w-xl">
+                {badge && (
+                  <div class="flex items-center gap-3 mb-3">
+                    <span class="w-6 h-px bg-accent shrink-0" aria-hidden="true" />
+                    <span class="text-xs font-semibold uppercase tracking-[0.2em] text-accent">
+                      {badge}
+                    </span>
+                  </div>
+                )}
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold tracking-tight text-white mb-3 drop-shadow-sm">
+                  {heading}
+                </h2>
+                {description && (
+                  <p class="text-sm sm:text-base text-white/85 leading-relaxed drop-shadow-sm">
+                    {description}
+                  </p>
+                )}
+              </div>
+
+              <div class="flex flex-wrap items-center gap-3.5 shrink-0">
+                <a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="bg-success hover:bg-emerald-700 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm flex items-center gap-2 active:scale-95"
+                >
+                  <IconBrandWhatsapp class="w-5 h-5" stroke={2} />
+                  <span>{whatsappText}</span>
+                </a>
+                <a
+                  href={callUrl}
+                  class="bg-white/95 hover:bg-surface text-brand-950 font-semibold px-6 py-3.5 rounded-xl shadow-lg transition-all text-sm flex items-center gap-2 active:scale-95"
+                >
+                  <IconPhoneCall class="w-4.5 h-4.5 text-cta" stroke={2} />
+                  <span>{callPrefix} {site.phone}</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

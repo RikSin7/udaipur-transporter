@@ -17,6 +17,14 @@ collections:
         file: "src/content/home/home.md"
         fields:
           - {
+              label: "Hero Image",
+              name: "heroImage",
+              widget: "image",
+              choose_url: false,
+              required: false,
+              hint: "Wide landscape photo for the homepage hero banner",
+            }
+          - {
               label: "Hero Badge Text",
               name: "heroBadge",
               widget: "string",
@@ -36,36 +44,6 @@ collections:
               widget: "string",
               default: "WhatsApp Us",
             }
-          - label: "Hero Bottom Features"
-            name: "heroFeatures"
-            widget: "list"
-            allow_add: false
-            min: 4
-            max: 4
-            fields:
-              - label: "Icon"
-                name: "icon"
-                widget: "select"
-                options:
-                  [
-                    "IconCar",
-                    "IconMapPin",
-                    "IconPhoneCall",
-                    "IconShieldCheck",
-                    "IconFileDescription",
-                    "IconLuggage",
-                    "IconPhoneCalling",
-                    "IconFileText",
-                    "IconBrandWhatsapp",
-                    "IconFileCheck",
-                    "IconCheck",
-                    "IconStar",
-                    "IconCompass",
-                    "IconHelpCircle",
-                    "IconBuildingArch",
-                    "IconClock",
-                  ]
-              - { label: "Text", name: "text", widget: "string" }
 
           - {
               label: "Why Choose Us Badge",
@@ -242,6 +220,62 @@ collections:
               name: "enquiryDesc",
               widget: "text",
             }
+
+          - name: "preFooterCta"
+            label: "Pre-Footer CTA Banner"
+            widget: "object"
+            required: false
+            fields:
+              - {
+                  label: "Show Pre-Footer Banner",
+                  name: "enabled",
+                  widget: "boolean",
+                  default: true,
+                }
+              - {
+                  label: "Background Image",
+                  name: "image",
+                  widget: "image",
+                  choose_url: false,
+                  required: false,
+                  hint: "Wide landscape photo for the banner above the footer",
+                }
+              - {
+                  label: "Badge",
+                  name: "badge",
+                  widget: "string",
+                  required: false,
+                  default: "Direct Local Dispatch · Udaipur",
+                }
+              - {
+                  label: "Heading",
+                  name: "heading",
+                  widget: "string",
+                  required: false,
+                  default: "Planning your Udaipur trip?",
+                }
+              - {
+                  label: "Description",
+                  name: "description",
+                  widget: "text",
+                  required: false,
+                  default: "Speak directly with our local team for airport pickups, city sightseeing, or custom Rajasthan routes.",
+                }
+              - {
+                  label: "WhatsApp Button Text",
+                  name: "whatsappText",
+                  widget: "string",
+                  required: false,
+                  default: "Chat on WhatsApp",
+                }
+              - {
+                  label: "Call Button Prefix",
+                  name: "callPrefix",
+                  widget: "string",
+                  required: false,
+                  default: "Call",
+                  hint: "Shown before your phone number (e.g. Call +91 ...)",
+                }
 
       - name: "about"
         label: "About Page"

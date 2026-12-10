@@ -12,6 +12,7 @@ import ReviewsSection from "../components/sections/ReviewsSection.astro";
 import PlanYourTrip from "../components/sections/PlanYourTrip.astro";
 import FAQSection from "../components/sections/FAQSection.astro";
 import SectionHeader from "../components/ui/SectionHeader.astro";
+import PreFooterCTA from "../components/sections/PreFooterCTA.astro";
 import { sortPublishedByOrder } from "../utils/helpers";
 
 // Fetch site settings
@@ -67,4 +68,6 @@ const whatsappUrl = getWhatsAppUrl(site.whatsapp);
       <EnquiryForm />
     </div>
   </section>
+
+  <PreFooterCTA />
 </BaseLayout>
